@@ -1,7 +1,7 @@
 // 三國吞食天地X — 離線快取
-const CACHE_NAME = 'sanguo-x-v7';
+const CACHE_NAME = 'sanguo-x-v8';
 const NAV_TIMEOUT_MS = 2500;
-// v8: with no cache at all, also cap the network wait; on timeout serve a waiting page
+// slow-network: with no cache at all, also cap the network wait; on timeout serve a waiting page
 // (auto-retries) while the real download continues in the background into the cache.
 const NAV_NOCACHE_TIMEOUT_MS = 20000;
 const FALLBACK_HTML = '<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>fallback</title></head>'
@@ -29,7 +29,7 @@ self.addEventListener('fetch', (event) => {
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
       const cached = await caches.match('./index.html');
-      // v8-fix: respond with the network response as soon as headers arrive (body streams
+      // fix: respond with the network response as soon as headers arrive (body streams
       // progressively to the page); write the cache copy in parallel via waitUntil.
       // The old chain awaited cache.put() inside .then(), so the navigate response was
       // held hostage until the full body had downloaded - the actual splash hang.
