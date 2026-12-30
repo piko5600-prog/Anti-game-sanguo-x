@@ -68,16 +68,16 @@ select{font:inherit;padding:8px;border-radius:8px;width:100%}h1,h2,h3{margin:.2e
 .fparty img{height:42px;max-width:44px;object-fit:contain;filter:drop-shadow(0 3px 2px #000)}
 .fparty.flip img{transform:scaleX(-1)}
 .dpad{display:grid;grid-template-columns:repeat(3,52px);gap:5px;justify-content:center;margin:6px auto}
-.townScene{position:relative;height:190px;border-radius:12px;overflow:hidden;background:linear-gradient(#7dd3fc55,#0000 45%),linear-gradient(#57534e 0 62%,#44403c 62%);border:1px solid #92702a66}
-.bldg{position:absolute;bottom:52px;width:23%;text-align:center;cursor:pointer}
-.bldg .roof{font-size:30px;line-height:1}.bldg .sign{display:inline-block;background:#7f1d1d;color:#fef3c7;border:1px solid #fde047;border-radius:6px;padding:1px 6px;font-size:12px;font-weight:700}
-.townParty{position:absolute;bottom:2px;left:4%;display:flex;transition:left .5s ease;z-index:4}
-.townParty img{height:52px;object-fit:contain;margin-left:-12px;filter:drop-shadow(0 3px 2px #000)}
-.townNpc{position:absolute;bottom:4px;right:6%;text-align:center;cursor:pointer;z-index:3}
+.townScene{position:relative;aspect-ratio:624/768;border-radius:12px;overflow:hidden;background:linear-gradient(#7dd3fc55,#0000 45%),linear-gradient(#57534e 0 62%,#44403c 62%);border:1px solid #92702a66}
+.bldg{position:absolute;width:24%;text-align:center;cursor:pointer;transform:translate(-50%,-50%);z-index:3}
+.bldg .roof{font-size:30px;line-height:1}.bldg .sign{display:inline-block;background:#b91c1ce8;color:#fff;border:1px solid #fecaca;border-radius:7px;padding:2px 8px;font-size:13px;font-weight:800;box-shadow:0 2px 5px #0009}
+.townParty{position:absolute;display:flex;transition:left .45s ease,top .45s ease;z-index:5;transform:translate(-50%,-100%);text-align:center}
+.townParty img{height:46px;object-fit:contain;margin-left:-12px;filter:drop-shadow(0 3px 2px #000)}
+.townNpc{position:absolute;text-align:center;cursor:pointer;z-index:3;transform:translate(-50%,-100%)}
 .townNpc img{height:48px;object-fit:contain}
 @media(max-width:380px){.lord img{width:72px;height:72px}.brow{grid-template-columns:62px 58px 1fr 58px 62px}.sprite{width:58px;height:66px}.fighter img{height:66px}.rbtn{font-size:13px;padding:8px 5px}button{padding:8px 6px}}
 </style></head><body><div id="app">
-<header><div class="row"><div class="grow"><b class="gold" style="font-size:19px">三國吞食天地X</b> <span class="small" id="ver">v5 信長式戰鬥版</span><div class="small" id="status">選一位主公，展開天下之路</div></div><button class="btn2" id="musicBtn" onclick="toggleMusic()">🎵</button></div></header>
+<header><div class="row"><div class="grow"><b class="gold" style="font-size:19px">三國吞食天地X</b> <span class="small" id="ver">v6 信長式城下町・野外遇敵版</span><div class="small" id="status">選一位主公，展開天下之路</div></div><button class="btn2" id="musicBtn" onclick="toggleMusic()">🎵</button></div></header>
 <nav id="tabs" style="display:none"></nav><main id="main"></main><div id="msg">桃園、陳留、江東——天下將由誰而定？</div></div>
 <div id="battle"></div><div id="modalRoot"></div>
 <script src="data.js"></script>
@@ -85,12 +85,13 @@ select{font:inherit;padding:8px;border-radius:8px;width:100%}h1,h2,h3{margin:.2e
 "use strict";
 const $=id=>document.getElementById(id), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const GENS={}; (window.SANGUO_GENERALS||[]).forEach(g=>GENS[g.name]=g);
-let PORTRAITS={},DOLLS={},MAPIMG="",FRAMES={},FIELDMAPS={};
+let PORTRAITS={},DOLLS={},MAPIMG="",FRAMES={},FIELDMAPS={},TOWNIMG="";
 function loadBg(src,cb){const s=document.createElement("script");s.src=src;s.onload=cb;s.onerror=cb;document.head.appendChild(s)}
 loadBg("assets.js",()=>{PORTRAITS=(window.__GAME_ASSETS__&&window.__GAME_ASSETS__.PAINTED_PORTRAITS)||{};render()});
 loadBg("dolls.js",()=>{DOLLS=window.__SANGUO_DOLLS__||{};render()});
 loadBg("maps.js",()=>{MAPIMG=window.__SANGUO_MAP__||"";render()});
 ["frames1.js","frames2.js","frames3.js","frames4.js"].forEach(f=>loadBg(f,()=>{FRAMES=window.__SANGUO_FRAMES__||{};if(battle)drawBattle();else render()}));
+loadBg("town.js",()=>{TOWNIMG=window.__SANGUO_TOWN__||"";if(tab==="city")render()});
 loadBg("fieldmaps.js",()=>{FIELDMAPS=window.__SANGUO_FIELDMAPS__||{};if(tab==="field")render()});
 const CITIES=[["涿郡",62,12,"中原・河北"],["鄴",58,20,"中原・河北"],["許昌",55,34,"中原・河北"],["洛陽",47,32,"中原・河北"],["長安",36,34,"中原・河北"],["陳留",58,31,"中原・河北"],["濮陽",61,27,"中原・河北"],["下邳",70,36,"中原・河北"],["徐州",68,39,"中原・河北"],["官渡",56,29,"中原・河北"],["宛城",48,42,"中原・河北"],["汝南",59,42,"中原・河北"],
 ["襄陽",47,48,"荊襄・江東"],["江陵",46,56,"荊襄・江東"],["長沙",50,64,"荊襄・江東"],["武陵",42,62,"荊襄・江東"],["桂陽",52,72,"荊襄・江東"],["零陵",46,70,"荊襄・江東"],["柴桑",63,57,"荊襄・江東"],["建業",76,50,"荊襄・江東"],["吳郡",82,55,"荊襄・江東"],["會稽",82,64,"荊襄・江東"],["合肥",68,48,"荊襄・江東"],["壽春",66,43,"荊襄・江東"],
@@ -293,33 +294,47 @@ function fieldMoveTo(x,y){const f=S.field;if(!f||battle)return false;if(!fieldPa
  f.x=x;f.y=y;f.steps++;f.trail.push([x,y]);if(f.trail.length>12)f.trail.shift();saveAuto();renderField();
  if(y===0){fieldArrive();return false}
  if(f.attack&&!f.gateDone&&GATE_CITIES.includes(f.to)&&y===4){f.gateDone=true;saveAuto();msg("⛩️ 關隘守軍攔路！");const gp=[["華雄","李傕"],["紀靈","胡車兒"],["張繡","郭汜"],["高順","陳宮"],["顏良","文醜"]];startBattle(false,gp[S.stage%gp.length],Math.max(3,S.stage+3),{gate:true});return false}
- if(f.steps>2){const t=fieldTerrain(x,y),rate=t==="road"?.035:.085;if(Math.random()<rate){const pools=[["管亥","裴元紹"],["波才","管亥"],["胡車兒","張繡"],["紀靈","袁術"],["華雄","李傕"]];const foes=pools[Math.floor(Math.random()*pools.length)];msg("⚔️ 野外遭遇敵軍！");startBattle(false,foes,Math.max(2,S.stage+2),{field:true});return false}}
+ S.food=Math.max(0,S.food-2);
+ if(f.steps>1){const t=fieldTerrain(x,y);let rate=t==="road"?(fieldKind(f.to)==="river"&&y===8?.10:.08):.16;
+  if(S.owned.includes(f.to))rate*=.75;else if(f.attack)rate*=1.15;rate=Math.min(.32,rate);
+  if(Math.random()<rate){const kinds=[["山賊",[["管亥","裴元紹"],["波才","管亥"]]],["黃巾餘黨",[["波才","管亥","裴元紹"]]],["敵軍巡邏隊",[["胡車兒","張繡"],["紀靈","袁術"],["華雄","李傕"]]],["關卡士兵",[["高順","陳宮"],["顏良","文醜"]]]];
+   const k=kinds[Math.floor(Math.random()*kinds.length)],foes=k[1][Math.floor(Math.random()*k[1].length)];
+   const elite=Math.random()<.12;msg(`⚔️ 野外遭遇${elite?"精銳":""}${k[0]}！（每步耗糧2・官道遇敵少）`);
+   startBattle(false,foes,Math.max(2,S.stage+2+(elite?3:0)),{field:true});return false}}
  return true}
 function fieldArrive(){const f=S.field;stopFieldWalk();S.pos=f.to;const attack=f.attack;S.field=null;saveAuto();
  if(attack){msg(`抵達${f.to}城下，野戰開始！`);startBattle(true,null,null,{from:f.from})}else{tab="city";msg(`抵達${f.to}。`);render()}}
 function fieldReturn(useItem){const f=S.field;if(!f)return;if(useItem){if(S.items.talisman<=0)return msg("沒有遁甲符了（寶物屋可買）。");S.items.talisman--}
  stopFieldWalk();S.pos=f.from;S.field=null;tab="map";msg(useItem?`遁甲符發動，回到${f.from}。`:`隊伍返回${f.from}。`);saveAuto();render()}
 /* ===== 城下町街道 ===== */
-const TOWN_BLDG=[["gov","🏛️","府衙",2],["inn","🛏️","驛站",15],["recruit","🍶","招賢館",28],["forge","🔨","鍛冶屋",41],["shop","💎","寶物屋",54],["train","🥋","演武場",67],["market","🧺","市集",80]];
-function townWalk(k,left){const p=$("townParty");if(p)p.style.left=left+"%";setTimeout(()=>facility(k),480)}
+const TOWN_BLDG=[["inn","🛏️","驛站",17,19],["gov","🏯","","50",16],["recruit","🍶","招賢館",82,19],["forge","🔨","鍛冶屋",17,43],["shop","💎","寶物屋",82,43],["train","🥋","演武場",17,68],["market","🧺","市集・商人",82,68]];
+let townPos={x:50,y:93},townQuick=false;
+function townMove(dx,dy){townPos.x=Math.max(8,Math.min(92,townPos.x+dx*9));townPos.y=Math.max(12,Math.min(97,townPos.y+dy*8));
+ if(townPos.y>=97&&dy>0){tab="map";msg("出城，回到地圖。");render();return}renderCity()}
+function townWalk(k,x,y){townPos={x,y:Math.min(94,y+13)};renderCity();setTimeout(()=>facility(k),500)}
 function townNPC(){const npc=S.party.find(u=>!S.formation.includes(u.name))||S.party[1]||S.party[0];const lines=[`${S.pos}最近${curStage()?"戰事將起，"+curStage().t+"在即":"天下太平"}，大人多保重。`,`聽說野外官道遇敵少，鑽草叢山林容易撞上山賊。`,`招賢館只出現已登場的武將，沒聽過的人不會在那裡。`,`鍛冶屋能把全隊武器強化到 +5，攻城前值得一去。`];story(npc.name+"（城下町）",lines[S.stage%lines.length])}
 function recruitPool(){const joinAt={};STAGES[S.lord].forEach((st,i)=>{if(st.join)joinAt[st.join]=i});return RECRUIT[S.lord].filter(x=>(S.stage>=TOTAL_STAGES||x[1]<=S.stage)&&(joinAt[x[0]]===undefined||S.stage>joinAt[x[0]])&&!S.party.some(u=>u.name===x[0])).map(x=>x[0])}
 function renderCity(){const pool=recruitPool();
  const _npc=S.party.find(u=>!S.formation.includes(u.name))||S.party[1]||S.party[0];
- $("main").innerHTML=`<div class="card"><h2 class="gold">🏯 ${S.pos}・城下町</h2><div class="townScene">
- ${TOWN_BLDG.map(b=>`<div class="bldg" style="left:${b[3]}%" onclick="townWalk('${b[0]}',${b[3]})"><div class="roof">${b[1]}</div><span class="sign">${b[2]}</span></div>`).join("")}
- <div class="townNpc" onclick="townNPC()">${doll(_npc.name)}<br><span class="tag">${_npc.name}</span></div>
- <div class="townParty" id="townParty">${S.formation.slice(0,5).map(n=>doll(n)).join("")}</div></div>
- <div class="small">點建築，隊伍走過去辦理；點居民聊天。下方也有快速選單。</div></div>
- <div class="grid2">
+ const leader=S.party.find(u=>u.name===LORDS[S.lord].name)||S.party[0];
+ $("main").innerHTML=`<div class="card" style="padding:8px"><div class="row"><b class="gold" style="font-size:19px">🏘️ ${S.pos}城下町</b><span class="tag" style="background:#991b1b">${S.owned.includes(S.pos)?"我方城池":"城池"}</span><span class="grow"></span><b>💰 ${S.gold.toLocaleString()}</b></div>
+ <div class="townScene" style="margin-top:7px">${TOWNIMG?`<img src="${TOWNIMG}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`:""}
+ ${TOWN_BLDG.map(b=>`<div class="bldg" style="left:${b[3]}%;top:${b[4]}%" onclick="townWalk('${b[0]}',${b[3]},${b[4]})"><span class="sign">${b[1]} ${b[0]==="gov"?S.pos:b[2]}</span></div>`).join("")}
+ <div class="townNpc" style="left:63%;top:58%" onclick="townNPC()">${doll(_npc.name)}<br><span class="tag">${_npc.name}</span></div>
+ <div class="townParty" id="townParty" style="left:${townPos.x}%;top:${townPos.y}%"><div>${doll(leader.name)}<br><span class="tag" style="background:#991b1b">${leader.name}</span></div>${S.formation.filter(n=>n!==leader.name).slice(0,4).map(n=>doll(n)).join("")}</div>
+ <div class="bldg" style="left:50%;top:96%" onclick="tab='map';render()"><span class="sign" style="background:#111c">🚪 出城</span></div></div>
+ <div class="dpad" style="grid-template-columns:repeat(3,72px)"><span></span><button class="btn2" style="font-size:20px;padding:12px" onclick="townMove(0,-1)">▲</button><span></span><button class="btn2" style="font-size:20px;padding:12px" onclick="townMove(-1,0)">◀</button><button class="btn2" style="font-size:20px;padding:12px" onclick="townMove(0,1)">▼</button><button class="btn2" style="font-size:20px;padding:12px" onclick="townMove(1,0)">▶</button></div>
+ <div class="grid2"><button onclick="townQuick=!townQuick;renderCity()">🏘️ 城下町選單（快速入口）</button><button class="btn2" onclick="tab='map';render()">🚪 出城（回選單）</button></div>
+ <div class="small" style="margin-top:5px">點建築隊伍走過去辦理；方向鍵在城下町行走，南門出城；點居民聊天。</div></div>
+ ${townQuick?`<div class="grid2">
  <button class="fac" onclick="facility('gov')"><b>🏛️ 府衙</b><span class="small">推進一月・收稅</span></button>
  <button class="fac" onclick="facility('inn')"><b>🛏️ 驛站</b><span class="small">200金 全隊回復</span></button>
  <button class="fac" onclick="facility('recruit')"><b>🍶 招賢館</b><span class="small">${pool.length?pool.join("、"):"目前無可招募者"}</span></button>
  <button class="fac" onclick="facility('forge')"><b>🔨 鍛冶屋</b><span class="small">全隊武器 +${S.weaponLv}（上限+5）</span></button>
- <button class="fac" onclick="facility('shop')"><b>💎 寶物屋</b><span class="small">傷藥・遁甲符</span></button>
+ <button class="fac" onclick="facility('shop')"><b>💎 寶物屋</b><span class="small">傷藥・軍酒・焙烙玉・卷軸</span></button>
  <button class="fac" onclick="facility('train')"><b>🥋 演武場</b><span class="small">300金 全隊經驗</span></button>
- <button class="fac" onclick="facility('market')"><b>🧺 市集</b><span class="small">購糧 1000／300金</span></button>
- <button class="fac" onclick="tab='map';render()"><b>🗺️ 出城</b><span class="small">回到地圖</span></button></div>
+ <button class="fac" onclick="facility('market')"><b>🧺 市集・商人</b><span class="small">購糧 1000／300金</span></button>
+ <button class="fac" onclick="tab='map';render()"><b>🚪 出城</b><span class="small">回到地圖</span></button></div>`:""}
  <div class="card"><h3>隊伍</h3>${S.party.map(u=>unitRow(u)).join("")}</div>`}
 function unitRow(u){const g=GENS[u.name],mx=maxHp(u.name,u.level);return `<div class="unit" style="margin:7px 0">${portrait(u.name)}<div class="grow"><b>${u.name}</b> <span class="tag">${g.faction} ${g.rarity}</span> Lv${u.level} <span class="small">${g.trait}</span><div class="bar"><i style="width:${Math.max(0,u.hp/mx*100)}%"></i></div><span class="small">兵力 ${Math.max(0,Math.round(u.hp))}/${mx}｜統${stat(u,"lead")} 武${stat(u,"war")} 智${stat(u,"wis")} 政${stat(u,"pol")} 魅${stat(u,"chm")} 忠${u.loyalty}</span></div></div>`}
 function facility(k){
