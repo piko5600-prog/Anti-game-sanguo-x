@@ -1,5 +1,5 @@
 // 三國吞食天地X — 離線快取
-const CACHE_NAME = 'sanguo-x-v2';
+const CACHE_NAME = 'sanguo-x-v3';
 const NAV_TIMEOUT_MS = 2500;
 // v8: with no cache at all, also cap the network wait; on timeout serve a waiting page
 // (auto-retries) while the real download continues in the background into the cache.

@@ -25,7 +25,7 @@ main{flex:1;overflow:auto;padding:8px}#msg{padding:7px 10px;background:#241c12;b
 select{font:inherit;padding:8px;border-radius:8px;width:100%}h1,h2,h3{margin:.2em 0}.tag{display:inline-block;padding:1px 7px;border-radius:99px;background:#444;font-size:11px}
 @media(max-width:380px){.lord img{width:72px;height:72px}.fighter img{height:68px}button{padding:8px 6px}}
 </style></head><body><div id="app">
-<header><div class="row"><div class="grow"><b class="gold" style="font-size:19px">三國吞食天地X</b> <span class="small" id="ver">二期 v2</span><div class="small" id="status">選一位主公，展開天下之路</div></div><button class="btn2" id="musicBtn" onclick="toggleMusic()">🎵</button></div></header>
+<header><div class="row"><div class="grow"><b class="gold" style="font-size:19px">三國吞食天地X</b> <span class="small" id="ver">三期 v3 完結版</span><div class="small" id="status">選一位主公，展開天下之路</div></div><button class="btn2" id="musicBtn" onclick="toggleMusic()">🎵</button></div></header>
 <nav id="tabs" style="display:none"></nav><main id="main"></main><div id="msg">桃園、陳留、江東——天下將由誰而定？</div></div>
 <div id="battle"></div><div id="modalRoot"></div>
 <script src="data.js"></script>
@@ -71,7 +71,18 @@ shu:[
 {t:"成都受降",city:"成都",foes:["劉璋","張任","嚴顏"],lv:27,intro:"成都開城，劉備領益州牧。",join:"魏延"},
 {t:"漢中定軍山",city:"漢中",foes:["夏侯淵","張郃","郭淮"],lv:28,intro:"黃忠定軍山斬夏侯淵，漢中歸蜀。",join:"馬超"},
 {t:"襄樊水淹七軍",city:"襄陽",foes:["于禁","龐德","曹仁"],lv:29,intro:"關羽水淹七軍，威震華夏。"},
-{t:"荊州守衛戰",city:"江陵",foes:["呂蒙","陸遜","甘寧"],lv:30,intro:"東吳白衣渡江來襲，荊州守衛戰，第四章完結。"}],
+{t:"荊州守衛戰",city:"江陵",foes:["呂蒙","陸遜","甘寧"],lv:30,intro:"東吳白衣渡江來襲，荊州守衛戰，第四章完結。"},{t:"稱帝成都",city:"成都",foes:["曹丕","曹真"],lv:31,intro:"劉備成都稱帝，曹魏遣軍來犯，第五章開幕。",join:"姜維"},
+{t:"張飛遇刺事件",city:"永安",foes:["孟達","劉封"],lv:32,intro:"張飛遇刺軍心震動，先平內亂穩住東征大軍。",join:"馬謖"},
+{t:"夷陵連營",city:"永安",foes:["陸遜","甘寧","丁奉"],lv:33,intro:"東征伐吳，陸遜火燒連營在即，命運在此一線。",choice:{key:"yiling",title:"命運分歧：夷陵",a:{label:"史實：敗退白帝城",desc:"火燒連營大敗，退守白帝城託孤，獲軍資補償。",foes:["陸遜","甘寧","丁奉"],lv:33,gold:2000,end:"史實路線：敗退白帝城，諸葛亮受託孤。"},b:{label:"if：關羽援軍守荊州",desc:"關羽援軍夾擊陸遜，敵軍更強，荊州守住。",foes:["陸遜","呂蒙","周泰"],lv:35,gold:3000,end:"if路線：關羽援軍到，夷陵反敗為勝！"}}},
+{t:"南征孟獲",city:"建寧",foes:["孟獲","祝融","兀突骨"],lv:34,intro:"諸葛亮南征，孟獲率蠻軍迎戰。",join:"關興"},
+{t:"七擒孟獲",city:"雲南",foes:["孟獲","木鹿大王","朵思大王"],lv:35,intro:"七擒七縱，攻心為上，南中平定。"},
+{t:"永安整軍",city:"永安",foes:["陸遜","丁奉"],lv:36,intro:"整軍經武，出師北伐在即，第五章完結。",join:"張苞"},
+{t:"出師表",city:"漢中",foes:["曹真","郭淮"],lv:37,intro:"上出師表，諸葛亮率軍北伐中原。"},
+{t:"街亭分歧",city:"街亭",foes:["張郃","司馬懿"],lv:38,intro:"街亭咽喉，馬謖守山命運在此一線。",choice:{key:"jieting",title:"命運分歧：街亭",a:{label:"史實：馬謖失街亭",desc:"馬謖違令上山，街亭失守揮淚斬馬謖，獲軍資補償。",foes:["張郃","司馬懿"],lv:38,remove:"馬謖",gold:2000,end:"史實路線：失街亭，諸葛亮自貶三等。"},b:{label:"if：馬謖守住街亭",desc:"當道下寨死守，迎戰張郃主力，街亭守住。",foes:["張郃","司馬懿","郭淮"],lv:40,gold:3000,end:"if路線：街亭守住，北伐門戶洞開！"}}},
+{t:"陳倉攻防",city:"天水",foes:["郝昭","郭淮"],lv:39,intro:"陳倉郝昭堅守，姜維獻計取天水。"},
+{t:"五丈原",city:"長安",foes:["司馬懿","司馬師"],lv:40,intro:"五丈原與司馬懿對峙，秋風五丈原。"},
+{t:"長安決戰",city:"長安",foes:["司馬懿","鄧艾","鍾會"],lv:42,intro:"長安城下決戰，魏軍精銳盡出。"},
+{t:"洛陽還都",city:"洛陽",foes:["曹丕","司馬昭","司馬懿"],lv:44,intro:"洛陽還都最終決戰，天下歸漢在此一舉！"}],
 wei:[
 {t:"陳留起兵",city:"陳留",foes:["李傕","郭汜"],lv:3,intro:"曹操散家財起兵，先清陳留周邊董卓軍。"},
 {t:"汜水關斬華雄",city:"許昌",foes:["華雄","李傕"],lv:5,intro:"華雄連斬盟軍大將，曹營迎戰。"},
@@ -95,7 +106,18 @@ wei:[
 {t:"合肥張遼威震逍遙津",city:"合肥",foes:["孫權","甘寧","凌統"],lv:27,intro:"張遼八百破十萬，威震逍遙津。"},
 {t:"潼關戰馬超",city:"長安",foes:["馬超","韓遂","馬騰"],lv:28,intro:"渭水之戰，曹操割鬚棄袍。"},
 {t:"渭南離間韓遂",city:"安定",foes:["韓遂","馬超","馬騰"],lv:29,intro:"賈詡離間計，西涼聯軍自亂。"},
-{t:"漢中張魯",city:"漢中",foes:["張魯","嚴顏","張任"],lv:30,intro:"平定漢中張魯，第四章完結。",join:"夏侯淵"}],
+{t:"漢中張魯",city:"漢中",foes:["張魯","嚴顏","張任"],lv:30,intro:"平定漢中張魯，第四章完結。",join:"夏侯淵"},{t:"陽平關",city:"漢中",foes:["張飛","馬超"],lv:31,intro:"陽平關蜀軍據險，曹操親征漢中，第五章開幕。",join:"郭淮"},
+{t:"定軍山",city:"漢中",foes:["黃忠","趙雲"],lv:32,intro:"定軍山黃忠斬夏侯淵之仇，曹軍誓雪前恥。"},
+{t:"襄樊水淹七軍",city:"襄陽",foes:["關羽","關平","周倉"],lv:33,intro:"關羽水淹七軍，襄樊危急。"},
+{t:"樊城救援",city:"襄陽",foes:["關羽","廖化"],lv:34,intro:"徐晃長驅直入解樊城之圍。",join:"龐德"},
+{t:"麥城事件",city:"江陵",foes:["關羽","呂蒙"],lv:35,intro:"關羽敗走麥城，荊州局勢驟變，曹軍乘勢南下。"},
+{t:"洛陽稱王",city:"洛陽",foes:["劉備","諸葛亮"],lv:36,intro:"曹操進位魏王，蜀軍北犯洛陽，第五章完結。",join:"曹植"},
+{t:"孫權稱臣事件",city:"建業",foes:["孫權","陸遜"],lv:37,intro:"孫權表面稱臣暗藏異心，曹軍壓境江東。"},
+{t:"夷陵觀戰抉擇",city:"永安",foes:["劉備","陸遜"],lv:38,intro:"孫劉夷陵大戰，曹軍坐收漁利進逼永安。"},
+{t:"江陵曹真",city:"江陵",foes:["陸遜","朱然"],lv:39,intro:"曹真南征江陵，東吳堅守。",join:"曹真"},
+{t:"合肥新城",city:"合肥",foes:["孫權","丁奉","全琮"],lv:40,intro:"合肥新城攻防，吳軍再犯淮南。",join:"滿寵"},
+{t:"成都決戰",city:"成都",foes:["諸葛亮","姜維","魏延"],lv:42,intro:"成都城下決戰，臥龍諸葛亮親自迎戰。"},
+{t:"建業受降",city:"建業",foes:["孫權","陸抗","丁奉"],lv:44,intro:"建業受降最終決戰，天下歸曹在此一舉！"}],
 wu:[
 {t:"長沙討董",city:"長沙",foes:["華雄","董卓"],lv:3,intro:"江東猛虎孫堅討董，孫權承父兄之志。",join:"程普"},
 {t:"洛陽玉璽",city:"洛陽",foes:["董卓","李傕","郭汜"],lv:5,intro:"傳國玉璽現世，董卓軍追擊。"},
@@ -119,10 +141,27 @@ wu:[
 {t:"麥城關羽",city:"江陵",foes:["關羽","關平","周倉"],lv:27,intro:"關羽敗走麥城，荊州易主。"},
 {t:"荊州命運分歧",city:"江陵",foes:["劉備","張飛","趙雲"],lv:28,intro:"奪荊州後，孫劉關係在此一線。",choice:{key:"jingzhou_wu",title:"命運分歧：荊州",a:{label:"史實：奪荊州與蜀反目",desc:"據荊州迎戰蜀軍報復，呂蒙病逝之兆。",foes:["劉備","張飛","趙雲"],lv:28,gold:1500,end:"史實路線：奪荊州，孫劉反目。"},b:{label:"if：聯盟共抗曹操",desc:"與劉備聯盟，合力迎戰曹軍南下。",foes:["曹操","曹仁","徐晃"],lv:30,gold:2200,end:"if路線：孫劉聯盟共抗曹操，呂蒙存活！"}}},
 {t:"夷陵陸遜火燒連營",city:"永安",foes:["劉備","黃忠","魏延"],lv:29,intro:"陸遜火燒連營七百里，蜀軍大敗。"},
-{t:"江陵戰曹真",city:"江陵",foes:["曹真","曹休","滿寵"],lv:30,intro:"曹真南征江陵，東吳守土，第四章完結。"}]};
-const RECRUIT={shu:[["簡雍",0],["孫乾",0],["麋竺",3],["周倉",4],["廖化",5],["伊籍",14],["馬良",16],["劉封",18],["關平",20],["王平",22]],wei:[["樂進",1],["李典",1],["于禁",3],["郭嘉",5],["荀攸",5],["曹丕",14],["徐晃",16],["張遼",22],["夏侯淵",23]],wu:[["程普",0],["韓當",0],["黃蓋",1],["祖茂",2],["張昭",4],["張紘",5],["周泰",7],["陳武",10],["董襲",12],["朱然",16],["潘璋",20],["賀齊",22]]};
-const TOTAL_STAGES=24, CHAP_NAMES=["桃園結義","寄人籬下","三顧茅廬","入川建業"];
-function chapOf(st){return Math.floor(st/6)+1} function stageLabel(st){return st>=TOTAL_STAGES?"第四章完成":`第${chapOf(st)}章第${st%6+1}關`}
+{t:"江陵戰曹真",city:"江陵",foes:["曹真","曹休","滿寵"],lv:30,intro:"曹真南征江陵，東吳守土，第四章完結。"},{t:"石亭之戰",city:"合肥",foes:["曹休","曹真"],lv:31,intro:"石亭陸遜大破曹休，第五章開幕。",join:"陸抗"},
+{t:"合肥新城",city:"合肥",foes:["滿寵","曹真"],lv:32,intro:"再攻合肥新城，滿寵堅守不下。"},
+{t:"山越再平",city:"會稽",foes:["袁術","紀靈"],lv:33,intro:"山越再叛，賀齊領軍平定江東後方。"},
+{t:"建業稱帝",city:"建業",foes:["曹丕","司馬懿"],lv:34,intro:"孫權建業稱帝，魏軍南下問罪。",join:"諸葛恪"},
+{t:"遼東公孫淵事件",city:"鄴",foes:["司馬懿","鄧艾"],lv:35,intro:"遼東公孫淵反覆，吳軍北上接應。"},
+{t:"交州士燮",city:"桂陽",foes:["孟獲","祝融"],lv:36,intro:"平定交州與南中邊患，第五章完結。",join:"步騭"},
+{t:"濡須決戰",city:"合肥",foes:["司馬懿","曹真"],lv:37,intro:"濡須口與司馬懿決戰，江東水師盡出。"},
+{t:"襄陽羊祜",city:"襄陽",foes:["羊祜","杜預"],lv:38,intro:"羊祜鎮襄陽，陸抗與之對峙鬥智。"},
+{t:"成都水軍西上",city:"成都",foes:["姜維","諸葛瞻"],lv:39,intro:"水軍西上成都，蜀漢最後防線。"},
+{t:"洛陽決戰",city:"洛陽",foes:["司馬昭","鄧艾","鍾會"],lv:41,intro:"洛陽城下決戰，司馬氏精銳盡出。"},
+{t:"許昌受降",city:"許昌",foes:["曹丕","司馬師"],lv:42,intro:"許昌受降，中原門戶洞開。"},
+{t:"建業凱旋",city:"建業",foes:["司馬懿","羊祜","杜預"],lv:44,intro:"建業凱旋最終決戰，天下三分歸吳在此一舉！"}]};
+const RECRUIT={shu:[["簡雍",0],["孫乾",0],["麋竺",3],["周倉",4],["廖化",5],["伊籍",14],["馬良",16],["劉封",18],["關平",20],["王平",22],["費禕",26],["蔣琬",28],["董允",30],["關銀屏",32]],wei:[["樂進",1],["李典",1],["于禁",3],["郭嘉",5],["荀攸",5],["曹丕",14],["徐晃",16],["張遼",22],["夏侯淵",23],["鄧艾",30],["鍾會",32],["司馬師",34]],wu:[["程普",0],["韓當",0],["黃蓋",1],["祖茂",2],["張昭",4],["張紘",5],["周泰",7],["陳武",10],["董襲",12],["朱然",16],["潘璋",20],["賀齊",22],["陸抗",28],["諸葛恪",30],["全琮",32]]};
+const TOTAL_STAGES=36;
+const ENDINGS={shu:{flag:"yiling",a:{title:"昭烈皇帝",text:"白帝託孤後君臣同心，北伐中原還都洛陽，昭烈皇帝之名永垂青史。"},b:{title:"中興漢室",text:"關羽守住荊州、夷陵反敗為勝，漢室中興，天下歸漢！"}},
+wei:{flag:"chibi_wei",a:{title:"魏武王",text:"雖敗走華容道，終定中原受降建業，魏武王威震天下。"},b:{title:"天下歸曹",text:"赤壁反制火攻，乘勢統一南北，天下歸曹！"}},
+wu:{flag:"jingzhou_wu",a:{title:"吳大帝",text:"奪荊州、火燒連營、建業稱帝，吳大帝坐斷東南終歸一統。"},b:{title:"江東霸主・天下三分歸吳",text:"孫劉聯盟共抗曹操，江東霸主橫掃天下，三分歸吳！"}}};
+const HIDDEN={shu:{boss:"曹操",title:"魔・曹操",minions:["司馬懿","許褚"],treasure:"倚天劍・魔星版"},wei:{boss:"劉備",title:"魔・劉備（仁德怨念）",minions:["諸葛亮","趙雲"],treasure:"傳國玉璽・魔星版"},wu:{boss:"周瑜",title:"魔・周瑜（赤壁英魂）",minions:["陸遜","甘寧"],treasure:"古錠刀・魔星版"}};
+function endingOf(d){const e=ENDINGS[d.lord];return d.flags&&d.flags[e.flag]==="b"?e.b:e.a}
+function diffName(d){return ["普通","困難","地獄"][d||0]}
+function chapOf(st){return Math.floor(st/6)+1} function stageLabel(st){return st>=TOTAL_STAGES?"全劇完結":`第${chapOf(st)}章第${st%6+1}關`}
 let S=null,tab="map",battle=null;
 function portrait(n,cls){return PORTRAITS[n]?`<img class="${cls||""}" src="${PORTRAITS[n]}" alt="${esc(n)}">`:`<div class="${cls||""}" style="display:grid;place-items:center;background:#444;border-radius:50%">${esc(n[0]||"?")}</div>`}
 function doll(n,cls){return DOLLS[n]?`<img class="${cls||""}" src="${DOLLS[n]}" alt="${esc(n)}">`:portrait(n,cls)}
@@ -130,24 +169,25 @@ function newUnit(name,lv){const g=GENS[name];return{name,level:lv||1,exp:0,hp:ma
 function maxHp(name,lv){const g=GENS[name]||{lead:50,war:50};return Math.round(420+g.lead*6+g.war*3+(lv-1)*55)}
 function stat(u,k){const g=GENS[u.name];return Math.min(150,Math.round(g[k]+(u.level-1)*(0.25+g[k]/140)))}
 function saveAuto(){if(S)localStorage.setItem("sangokux_auto",JSON.stringify(S))}
-function loadKey(k){try{const d=JSON.parse(localStorage.getItem(k));if(!d||!d.lord||!Array.isArray(d.party))return null;d.flags=d.flags||{};d.items=d.items||{heal:3,talisman:1};d.formation=d.formation||d.party.map(u=>u.name).slice(0,5);d.owned=d.owned||[d.pos];d.seen=d.seen||d.party.map(u=>u.name);return d}catch(e){return null}}
-function startLord(key){const L=LORDS[key];S={lord:key,stage:0,gold:1800,food:2200,year:184,month:2,pos:L.start,owned:[L.start],party:[],formation:[],advisor:null,formationType:"魚鱗",items:{heal:3,talisman:1},weaponLv:0,seen:[],flags:{},msg:""};S.party=L.party.map(n=>newUnit(n,n===L.name?5:4));S.formation=[...L.party];S.seen=[...L.party];saveAuto();tab="map";msg(`${L.name}於${L.start}起兵！第一章開始。`);render();story("第一章",STAGES[key][0].t+"——"+STAGES[key][0].intro)}
+function loadKey(k){try{const d=JSON.parse(localStorage.getItem(k));if(!d||!d.lord||!Array.isArray(d.party))return null;d.flags=d.flags||{};d.items=d.items||{heal:3,talisman:1};d.formation=d.formation||d.party.map(u=>u.name).slice(0,5);d.owned=d.owned||[d.pos];d.seen=d.seen||d.party.map(u=>u.name);d.diff=d.diff||0;d.ngplus=d.ngplus||0;return d}catch(e){return null}}
+function startLord(key,diff,ng){const L=LORDS[key];S={lord:key,diff:diff||0,ngplus:ng||0,stage:0,gold:1800,food:2200,year:184,month:2,pos:L.start,owned:[L.start],party:[],formation:[],advisor:null,formationType:"魚鱗",items:{heal:3,talisman:1},weaponLv:0,seen:[],flags:{},msg:""};S.party=L.party.map(n=>newUnit(n,n===L.name?5:4));S.formation=[...L.party];S.seen=[...L.party];saveAuto();tab="map";msg(`${L.name}於${L.start}起兵！${S.ngplus?"二周目・"+diffName(S.diff)+"・":""}第一章開始。`);render();story("第一章",STAGES[key][0].t+"——"+STAGES[key][0].intro)}
 function msg(t){if(S)S.msg=t;$("msg").textContent=t;saveAuto()}
 function story(t,x){$("modalRoot").innerHTML=`<div class="modal"><div class="sheet"><h2 class="gold">${esc(t)}</h2><p style="line-height:1.8">${esc(x)}</p><button style="width:100%" onclick="closeModal()">繼續</button></div></div>`}
 function closeModal(){$("modalRoot").innerHTML=""}
 function curStage(){return S&&S.stage<TOTAL_STAGES?STAGES[S.lord][S.stage]:null}
 function stageVariant(st){if(st&&st.choice&&S.flags[st.choice.key])return st.choice[S.flags[st.choice.key]];return null}
-function visibleCities(){const set=new Set(S.owned);const st=curStage();if(st)set.add(st.city);STAGES[S.lord].slice(0,S.stage+1).forEach(x=>set.add(x.city));return CITIES.filter(c=>set.has(c.name))}
+function visibleCities(){if(S.stage>=TOTAL_STAGES)return CITIES;const set=new Set(S.owned);const st=curStage();if(st)set.add(st.city);STAGES[S.lord].slice(0,S.stage+1).forEach(x=>set.add(x.city));return CITIES.filter(c=>set.has(c.name))}
 function render(){
  const tabs=$("tabs");
  if(!S){tabs.style.display="none";$("status").textContent="選一位主公，展開天下之路";
-  $("main").innerHTML=`<div class="card" style="text-align:center"><h1 class="gold">三國吞食天地X</h1><div class="small">二期：三主公・第一至四章各24關・命運分歧・200位武將</div></div>
+  $("main").innerHTML=`<div class="card" style="text-align:center"><h1 class="gold">三國吞食天地X</h1><div class="small">三期完結版：三主公・六章各36關・命運分歧・三結局・隱藏關・二周目・200位武將</div></div>
   ${Object.entries(LORDS).map(([k,L])=>`<div class="card lord" onclick="startLord('${k}')" style="border-color:${L.color}"><div class="row" style="justify-content:center">${portrait(L.name)}${doll(L.name,"doll")}</div><h2 style="color:${L.color}">${L.name}（${L.faction}）${L.diff}</h2><div>${L.slogan}</div><div class="small">起始：${L.start}｜夥伴：${L.party.slice(1).join("、")}<br>${L.trait}</div><button style="margin-top:8px;background:${L.color};color:#111">選擇${L.name}</button></div>`).join("")}
   <div class="card"><h3>讀取紀錄</h3><div class="grid3">${[1,2,3].map(i=>{const d=loadKey("sangokux_slot"+i);return `<button class="btn2" ${d?"":"disabled"} onclick="loadSlot(${i})">欄位${i}<br><span class="small">${d?LORDS[d.lord].name+"・"+stageLabel(d.stage):"空"}</span></button>`}).join("")}</div>
-  ${loadKey("sangokux_auto")?`<button style="width:100%;margin-top:8px" onclick="continueAuto()">繼續自動存檔</button>`:""}</div>`;return}
+  ${loadKey("sangokux_auto")?`<button style="width:100%;margin-top:8px" onclick="continueAuto()">繼續自動存檔</button>`:""}</div>
+  ${[loadKey("sangokux_auto"),loadKey("sangokux_slot1"),loadKey("sangokux_slot2"),loadKey("sangokux_slot3")].some(d=>d&&d.stage>=TOTAL_STAGES)?`<div class="card"><h3 class="gold">🔁 二周目（全重置不繼承・可換主公）</h3><div class="small">困難：敵將Lv+3、獎勵+50%｜地獄：敵將Lv+6、獎勵+100%</div>${[1,2].map(df=>`<div class="small" style="margin-top:6px">${diffName(df)}</div><div class="grid3">${Object.entries(LORDS).map(([k,L])=>`<button style="background:${L.color};color:#111" onclick="startLord('${k}',${df},1)">${L.name}</button>`).join("")}</div>`).join("")}</div>`:""}`;return}
  tabs.style.display="grid";tabs.innerHTML=[["map","🗺️地圖"],["city","🏯城鎮"],["gens","👥武將"],["form","⚔️編成"],["save","💾存檔"]].map(x=>`<button class="${tab===x[0]?"on":""}" onclick="tab='${x[0]}';render()">${x[1]}</button>`).join("");
  const L=LORDS[S.lord],st=curStage();
- $("status").innerHTML=`<span style="color:${L.color}"><b>${L.name}</b></span> ${S.year}年${S.month}月｜💰${S.gold} 🌾${S.food}｜${S.pos}｜${st?`${stageLabel(S.stage)}「${st.t}」`:"第四章完成（二期）"}`;
+ $("status").innerHTML=`<span style="color:${L.color}"><b>${L.name}</b></span> ${S.year}年${S.month}月｜💰${S.gold} 🌾${S.food}｜${S.pos}｜${st?`${stageLabel(S.stage)}「${st.t}」` :`全劇完結・${endingOf(S).title}`}`;
  if(S.msg)$("msg").textContent=S.msg;
  if(tab==="map")renderMap();else if(tab==="city")renderCity();else if(tab==="gens")renderGens();else if(tab==="form")renderForm();else renderSave();
 }
@@ -155,9 +195,9 @@ function renderMap(){const st=curStage(),vis=visibleCities();
  $("main").innerHTML=`<div id="mapWrap">${MAPIMG?`<img id="mapImg" src="${MAPIMG}">`:""}
  ${vis.map(c=>`<button class="city ${S.owned.includes(c.name)?"owned":""} ${st&&st.city===c.name?"target":""} ${S.pos===c.name?"cur":""}" style="left:${c.x}%;top:${c.y}%" onclick="clickCity('${c.name}')">${S.owned.includes(c.name)?"🏯":"⚔️"}${c.name}</button>`).join("")}
  <div id="partyTrail" style="left:${CITY[S.pos].x}%;top:${CITY[S.pos].y}%">${S.formation.slice(0,5).map(n=>doll(n)).join("")}</div></div>
- <div class="card">${st?`<h3 class="gold">目標：${st.city}「${st.t}」</h3><div class="small">${st.intro}${st.choice?`<br>⚖️ ${st.choice.title}（攻城時抉擇）`:""}<br>敵將：${(stageVariant(st)?.foes||st.foes).join("、")}（Lv${stageVariant(st)?.lv||st.lv}）</div><button style="width:100%;margin-top:8px" onclick="travelTo('${st.city}',true)">⚔️ 前往攻城（野戰→攻城）</button>`:`<h3 class="gold">🎉 第四章完成！</h3><div>二期第二至四章已通關，三期將開放第五至六章與結局。可回城鎮整備、招賢與存檔。</div>`}
- <div class="small" style="margin-top:6px">已領城池 ${S.owned.length}／42（未到關卡城市不顯示）｜點綠色城池移動，移動耗糧並可能遇敵。</div></div>`}
-function clickCity(name){if(name===S.pos){tab="city";render();return}const st=curStage();if(st&&name===st.city)travelTo(name,true);else if(S.owned.includes(name))travelTo(name,false);else msg("尚未開放。")}
+ <div class="card">${st?`<h3 class="gold">目標：${st.city}「${st.t}」</h3><div class="small">${st.intro}${st.choice?`<br>⚖️ ${st.choice.title}（攻城時抉擇）`:""}<br>敵將：${(stageVariant(st)?.foes||st.foes).join("、")}（Lv${stageVariant(st)?.lv||st.lv}）</div><button style="width:100%;margin-top:8px" onclick="travelTo('${st.city}',true)">⚔️ 前往攻城（野戰→攻城）</button>`:`<h3 class="gold">🎉 全劇完結「${endingOf(S).title}」${S.ngplus?"・二周目"+diffName(S.diff):""}</h3><div class="small">${endingOf(S).text}<br>結算：領城 ${S.owned.length}／42｜武將 ${S.party.length} 人｜金 ${S.gold}｜糧 ${S.food}${S.flags.hiddenClear?"｜⭐亂世魔星已討伐（"+HIDDEN[S.lord].treasure+"）":""}</div><button style="width:100%;margin-top:8px;background:#7c3aed" onclick="startHidden()">⭐ 隱藏最終關「亂世魔星」對決${HIDDEN[S.lord].title}（雙階段・建議Lv50）</button><div class="small" style="margin-top:6px">自由遊玩：全城開放、招賢館全解鎖；回標題可開二周目（困難／地獄、全重置、可換主公）。</div><button class="btn2" style="width:100%;margin-top:6px" onclick="S=null;render()">回標題開二周目</button>`}
+ <div class="small" style="margin-top:6px">已領城池 ${S.owned.length}／42（${S.stage>=TOTAL_STAGES?"自由遊玩全城開放":"未到關卡城市不顯示"}）｜點綠色城池移動，移動耗糧並可能遇敵。</div></div>`}
+function clickCity(name){if(name===S.pos){tab="city";render();return}const st=curStage();if(st&&name===st.city)travelTo(name,true);else if(S.owned.includes(name)||S.stage>=TOTAL_STAGES)travelTo(name,false);else msg("尚未開放。")}
 function chooseDivergence(k){const st=curStage();if(!st||!st.choice)return;S.flags[st.choice.key]=k;saveAuto();closeModal();msg("抉擇："+st.choice[k].label);travelTo(st.city,true)}
 function travelTo(name,attack){const _st=curStage();if(attack&&_st&&_st.choice&&!S.flags[_st.choice.key]){const c=_st.choice;$("modalRoot").innerHTML=`<div class="modal"><div class="sheet"><h2 class="gold">⚖️ ${esc(c.title)}</h2><p style="line-height:1.7">${esc(_st.intro)}</p><button style="width:100%;margin:6px 0;text-align:left" onclick="chooseDivergence('a')"><b>${esc(c.a.label)}</b><br><span class="small">${esc(c.a.desc)}</span></button><button style="width:100%;margin:6px 0;text-align:left" onclick="chooseDivergence('b')"><b>${esc(c.b.label)}</b><br><span class="small">${esc(c.b.desc)}</span></button><button class="btn2" style="width:100%" onclick="closeModal()">稍後再決定</button></div></div>`;return}const a=CITY[S.pos],b=CITY[name],dist=Math.hypot(a.x-b.x,a.y-b.y),cost=Math.max(20,Math.round(dist*4));
  if(S.food<cost){msg(`糧食不足，需 ${cost}，請至市集購買。`);return}
@@ -206,10 +246,13 @@ function saveSlot(i){if(loadKey("sangokux_slot"+i)&&!confirm("覆寫欄位"+i+"�
 function loadSlot(i){const d=loadKey("sangokux_slot"+i);if(d){S=d;tab="map";msg("讀取完成。");render()}}
 function continueAuto(){const d=loadKey("sangokux_auto");if(d){S=d;tab="map";render()}}
 function startBattle(siege,foeNames,foeLv){const st=curStage();
- const _v=foeNames?null:stageVariant(st);const names=foeNames||(_v?_v.foes:st.foes), lv=foeLv||(_v?_v.lv:st.lv);
+ const _v=foeNames?null:stageVariant(st);const names=foeNames||(_v?_v.foes:st.foes), lv=(foeLv||(_v?_v.lv:st.lv))+(S.diff||0)*3;
  battle={siege,phase:siege?"野戰":"野外遭遇",turn:1,log:[],foes:names.map(n=>{const u=newUnit(n,lv);u.hp=Math.round(maxHp(n,lv)*0.82);return u}),done:false};
  names.forEach(n=>{if(!S.seen.includes(n))S.seen.push(n)});
  blog(siege?`⚔️ ${st.city}攻城戰・第一階段「野戰」開始！`:"⚔️ 野外遭遇戰開始！");drawBattle();setMusicMode("battle")}
+function startHidden(){const h=HIDDEN[S.lord],lv=50+(S.diff||0)*3;
+ battle={siege:false,hidden:true,phase:"亂世魔星・第一階段",turn:1,log:[],foes:[h.boss,...h.minions].map(n=>{const u=newUnit(n,lv);u.hp=Math.round(maxHp(n,lv)*1.15);return u}),done:false};
+ blog(`⭐ 隱藏最終關「亂世魔星」——${h.title}現身！`);drawBattle();setMusicMode("battle")}
 function blog(t){battle.log.push(t)}
 function alive(a){return a.filter(u=>u.hp>0)}
 function partyUnits(){return S.formation.map(n=>S.party.find(u=>u.name===n)).filter(Boolean)}
@@ -240,20 +283,22 @@ function battleAct(kind){const b=battle;if(!b||b.done)return;const mine=alive(pa
   if(!alive(partyUnits()).length)setTimeout(()=>endBattle(false),650)},700)}
 function animateHit(){document.querySelectorAll(".fighter").forEach((e,i)=>{if(i%2)e.classList.add("hit")})}
 function nextPhaseOrWin(){const b=battle,st=curStage();
+ if(b.hidden&&b.phase.includes("第一階段")){const h=HIDDEN[S.lord],lv=52+(S.diff||0)*3;b.phase="亂世魔星・第二階段（魔星真身）";b.turn=1;b.foes=[h.boss,...h.minions].map(n=>{const u=newUnit(n,lv);u.hp=Math.round(maxHp(n,lv)*1.3);return u});blog(`🌟 ${h.title}魔星真身覺醒，第二階段！`);drawBattle();return}
  if(b.siege&&b.phase==="野戰"){b.phase="攻城";b.turn=1;const _v=stageVariant(st),_foes=_v?_v.foes:st.foes,_lv=(_v?_v.lv:st.lv)+1;b.foes=_foes.map(n=>{const u=newUnit(n,_lv);u.hp=Math.round(maxHp(n,_lv)*0.9);return u});blog(`🏯 野戰勝利！第二階段「攻城」——守軍有城防掩護。`);drawBattle();return}
  endBattle(true)}
 function endBattle(win){const b=battle,st=curStage();$("battle").style.display="none";battle=null;setMusicMode("game");
  if(!win){S.party.forEach(u=>u.hp=Math.max(80,Math.round(maxHp(u.name,u.level)*.35)));S.pos=S.owned[0];msg("敗北……退回"+S.pos+"整軍，驛站可回復後再戰。");tab="city";saveAuto();render();return}
- const exp=b.siege?160+S.stage*30:70+S.stage*6,gold=b.siege?700+S.stage*90:260+S.stage*20,food=b.siege?500:120;
+ const _rm=1+(S.diff||0)*.5,exp=Math.round((b.hidden?3000:b.siege?160+S.stage*30:70+S.stage*6)*_rm),gold=Math.round((b.hidden?8000:b.siege?700+S.stage*90:260+S.stage*20)*_rm),food=b.siege?500:120;
  partyUnits().forEach(u=>gainExp(u,exp));S.gold+=gold;S.food+=food;
  let extra="";
- if(b.siege&&st){if(!S.owned.includes(st.city))S.owned.push(st.city);S.pos=st.city;S.stage++;
+ if(b.hidden){S.flags.hiddenClear=true;msg(`⭐ 討伐亂世魔星！經驗+${exp} 金+${gold}，獲得「${HIDDEN[S.lord].treasure}」與稱號「魔星討伐者」。`);tab="map";saveAuto();render();story("亂世魔星討伐",`${HIDDEN[S.lord].title}消散，獲得專屬寶物「${HIDDEN[S.lord].treasure}」與稱號「魔星討伐者」。自由遊玩與二周目繼續！`)}
+ else if(b.siege&&st){if(!S.owned.includes(st.city))S.owned.push(st.city);S.pos=st.city;S.stage++;
   if(st.join&&!S.party.some(u=>u.name===st.join)){S.party.push(newUnit(st.join,Math.max(6,st.lv-4)));if(S.formation.length<5)S.formation.push(st.join);extra=` ${st.join}加入隊伍！`}
   let choiceEnd="";const _v=stageVariant(st);if(_v){if(_v.gold)S.gold+=_v.gold;if(_v.remove&&S.party.some(u=>u.name===_v.remove)){S.party=S.party.filter(u=>u.name!==_v.remove);S.formation=S.formation.filter(n=>n!==_v.remove);if(!S.formation.length&&S.party.length)S.formation=[S.party[0].name];if(S.advisor===_v.remove)S.advisor=null}choiceEnd=_v.end||""}
   const captive=(_v?_v.foes:st.foes).find(n=>!S.party.some(u=>u.name===n)&&!["董卓","呂布","袁術","張角","劉表","劉璋","劉備","曹操","孫權","諸葛亮","周瑜","關羽","張飛","趙雲","馬超","陸遜","呂蒙","黃祖","袁紹"].includes(n));
   msg(`🎉 攻下${st.city}！經驗+${exp} 金+${gold} 糧+${food}。${extra}`);tab="map";saveAuto();render();
   if(choiceEnd)story("分歧結果",choiceEnd);
-  else if(S.stage>=TOTAL_STAGES)story("第四章完成",`${LORDS[S.lord].name}線第二至四章通關！三期將開放第五至六章、結局與隱藏關。`);
+  else if(S.stage>=TOTAL_STAGES)story("結局「"+endingOf(S).title+"」",endingOf(S).text+"\n隱藏最終關「亂世魔星」已開放（地圖畫面），自由遊玩全城開放，回標題可開二周目。");
   else if(S.stage%6===0)story(`第${chapOf(S.stage-1)}章完成`,`${LORDS[S.lord].name}線第${chapOf(S.stage-1)}章通關！下一章「${STAGES[S.lord][S.stage].t}」——${STAGES[S.lord][S.stage].intro}`);
   else if(captive&&Math.random()<(S.lord==="wei"?.75:.5))setTimeout(()=>{if(confirm(`俘虜${captive}願意歸順，登用嗎？`)){S.party.push(newUnit(captive,Math.max(4,st.lv-2)));if(S.formation.length<5)S.formation.push(captive);msg(captive+"歸順加入！");saveAuto();render()}},300);
  }else{msg(`野外勝利！經驗+${exp} 金+${gold} 糧+${food}。`);tab="city";saveAuto();render()}}
