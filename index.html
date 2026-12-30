@@ -61,6 +61,7 @@ main{flex:1;overflow:auto;padding:8px}#msg{padding:7px 10px;background:#241c12;b
 .rbtn .cur{color:#fde047;display:inline-block;width:14px}
 .subTitle{color:#fde047;font-weight:700;font-size:13px;margin-bottom:5px}
 .statusRow{display:flex;gap:7px;align-items:center;padding:3px 0;border-bottom:1px solid #ffffff18;font-size:12px}.statusRow img{width:38px;height:38px;object-fit:cover;border-radius:7px}
+.genPortrait{cursor:pointer}.genPortrait:active{transform:scale(.96)}.genInfoHead{display:flex;gap:12px;align-items:center}.genInfoHead .bigPortrait{width:112px;height:112px;object-fit:cover;border-radius:14px;border:2px solid #eab308}.genInfoHead .infoDoll{height:112px;max-width:82px;object-fit:contain}.statGrid{display:grid;grid-template-columns:1fr 1fr;gap:7px 14px;margin:12px 0}.statRow{display:grid;grid-template-columns:34px 1fr 34px;gap:6px;align-items:center;font-size:14px}.statBar{height:9px;background:#111;border-radius:99px;overflow:hidden}.statBar i{display:block;height:100%;background:linear-gradient(90deg,#b45309,#facc15)}.infoFacts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0}.infoFacts div{background:#1c1712;border:1px solid #eab30833;border-radius:10px;padding:8px}.namePlate{cursor:pointer}.fighter{cursor:pointer}
 .modal{position:fixed;inset:0;background:#000a;z-index:30;display:flex;align-items:center;justify-content:center;padding:16px}.sheet{background:#261f19;border:1px solid #eab308;border-radius:16px;padding:16px;max-width:480px;width:100%;max-height:88dvh;overflow:auto}
 select{font:inherit;padding:8px;border-radius:8px;width:100%}h1,h2,h3{margin:.2em 0}.tag{display:inline-block;padding:1px 7px;border-radius:99px;background:#444;font-size:11px}
 #fieldScene{position:relative;border:2px solid #92702a;border-radius:14px;overflow:hidden;aspect-ratio:12/16;background:#3f6212}
@@ -82,7 +83,7 @@ select{font:inherit;padding:8px;border-radius:8px;width:100%}h1,h2,h3{margin:.2e
 @media(orientation:landscape) and (max-height:520px){.namePlate br{display:none}.namePlate .st{display:none}.namePlate{padding:3px 1px}.sprite{width:32px!important;height:34px!important}.fighter img{height:34px!important}.brows{height:calc(100% - 40px)!important}#app{max-width:820px}#battle{max-width:820px;flex-direction:row;flex-wrap:wrap}.bfTitle{width:100%;font-size:17px;padding:5px 12px 2px}#field{flex:1 1 58%;min-height:0;margin:0 4px 6px 8px}#bcmd{flex:1 1 34%;grid-template-columns:64px 1fr;align-content:start;border-top:0}#blog{width:100%;height:34px}.actorBox img{width:48px;height:48px}.brow{grid-template-columns:62px 44px 1fr 44px 62px}.sprite{width:40px;height:44px}.fighter img{height:44px}.namePlate{font-size:10px;line-height:1.15}.bfInfo{padding:3px 6px;font-size:11px}.rbtn.big{font-size:14px;padding:6px 5px}.retroMenu{max-height:52dvh}}
 @media(max-width:380px){.lord img{width:72px;height:72px}.brow{grid-template-columns:62px 58px 1fr 58px 62px}.sprite{width:58px;height:66px}.fighter img{height:66px}.rbtn{font-size:13px;padding:8px 5px}button{padding:8px 6px}}
 </style></head><body><div id="app">
-<header><div class="row"><div class="grow"><b class="gold" style="font-size:19px">三國吞食天地X</b> <span class="small" id="ver">v8 檢查修正版</span><div class="small" id="status">選一位主公，展開天下之路</div></div><button class="btn2" id="musicBtn" onclick="toggleMusic()">🎵</button></div></header>
+<header><div class="row"><div class="grow"><b class="gold" style="font-size:19px">三國吞食天地X</b> <span class="small" id="ver">v9 點頭像看武將資訊</span><div class="small" id="status">選一位主公，展開天下之路</div></div><button class="btn2" id="musicBtn" onclick="toggleMusic()">🎵</button></div></header>
 <nav id="tabs" style="display:none"></nav><main id="main"></main><div id="msg">桃園、陳留、江東——天下將由誰而定？</div></div>
 <div id="battle"></div><div id="modalRoot"></div>
 <script src="data.js"></script>
@@ -228,8 +229,8 @@ function endingOf(d){const e=ENDINGS[d.lord];return d.flags&&d.flags[e.flag]==="
 function diffName(d){return ["普通","困難","地獄"][d||0]}
 function chapOf(st){return Math.floor(st/6)+1} function stageLabel(st){return st>=TOTAL_STAGES?"全劇完結":`第${chapOf(st)}章第${st%6+1}關`}
 let S=null,tab="map",battle=null;
-function portrait(n,cls){return PORTRAITS[n]?`<img class="${cls||""}" src="${PORTRAITS[n]}" alt="${esc(n)}">`:`<div class="${cls||""}" style="display:grid;place-items:center;background:#444;border-radius:50%">${esc(n[0]||"?")}</div>`}
-function doll(n,cls){return DOLLS[n]?`<img class="${cls||""}" src="${DOLLS[n]}" alt="${esc(n)}">`:portrait(n,cls)}
+function portrait(n,cls,noClick){const click=noClick?"":` onclick="showGenInfo('${esc(n)}',event)" title="點看${esc(n)}資訊"`;return PORTRAITS[n]?`<img class="${cls||""} ${noClick?"":"genPortrait"}" src="${PORTRAITS[n]}" alt="${esc(n)}"${click}>`:`<div class="${cls||""} ${noClick?"":"genPortrait"}" style="display:grid;place-items:center;background:#444;border-radius:50%"${click}>${esc(n[0]||"?")}</div>`}
+function doll(n,cls,noClick){return DOLLS[n]?`<img class="${cls||""} ${noClick?"":"genPortrait"}" src="${DOLLS[n]}" alt="${esc(n)}"${noClick?"":` onclick="showGenInfo('${esc(n)}',event)" title="點看${esc(n)}資訊"`}>`:portrait(n,cls,noClick)}
 function spriteHTML(n,frame){return FRAMES[n]?`<div class="sprite" data-frame="${frame}" style="background-image:url(${FRAMES[n]});background-position-x:${frame*100/7}%"></div>`:doll(n)}
 function setFrame(side,idx,frame){const e=$(`f-${side}-${idx}`);if(!e)return;const s=e.querySelector(".sprite");if(s){s.style.backgroundPositionX=(frame*100/7)+"%";s.dataset.frame=frame}}
 function newUnit(name,lv){return{name,uid:name+"-"+Math.random().toString(36).slice(2,8),level:lv||1,exp:0,hp:maxHp(name,lv||1),loyalty:name===LORDS[S?.lord||"shu"].name?100:82}}
@@ -261,7 +262,25 @@ function loadKey(k){try{const d=JSON.parse(localStorage.getItem(k));if(!d||!LORD
 function startLord(key,diff,ng){if(loadKey("sangokux_auto")&&!confirm("開始新遊戲會覆寫自動存檔，確定？（欄位存檔不受影響）"))return;const L=LORDS[key];S={lord:key,diff:diff||0,ngplus:ng||0,stage:0,gold:1800,food:2200,year:184,month:2,pos:L.start,owned:[L.start],party:[],formation:[],advisor:null,formationType:"魚鱗",items:{heal:3,talisman:1,wine:2,bomb:1,scroll:1},weaponLv:0,seen:[],flags:{},field:null,msg:""};S.party=L.party.map(n=>newUnit(n,n===L.name?5:4));S.formation=[...L.party];S.seen=[...L.party];saveAuto();tab="map";msg(`${L.name}於${L.start}起兵！${S.ngplus?"二周目・"+diffName(S.diff)+"・":""}第一章開始。`);render();story("第一章",STAGES[key][0].t+"——"+STAGES[key][0].intro)}
 function msg(t){if(S)S.msg=t;$("msg").textContent=t;saveAuto()}
 function story(t,x){$("modalRoot").innerHTML=`<div class="modal"><div class="sheet"><h2 class="gold">${esc(t)}</h2><p style="line-height:1.8">${esc(x)}</p><button style="width:100%" onclick="closeModal()">繼續</button></div></div>`}
-function closeModal(){$("modalRoot").innerHTML=""}
+let modalStack=[];
+function closeModal(){if(modalStack.length){$("modalRoot").innerHTML=modalStack.pop()}else{$("modalRoot").innerHTML=""}}
+function showGenInfo(n,ev){if(ev){ev.stopPropagation();ev.preventDefault()}const g=GENS[n];if(!g)return;
+ const ally=S&&S.party?S.party.find(u=>u.name===n):null;
+ const foe=battle&&battle.foes?battle.foes.find(u=>u.name===n):null;
+ const u=ally||foe||null;
+ const lv=u?u.level:null;
+ const val=k=>u?stat(u,k):g[k];
+ const role=!S?"主公候選":ally?(S.formation.includes(n)?"出戰中":S.advisor===n?"軍師":"隊伍武將"):foe?"敵方武將":(S.seen&&S.seen.includes(n)?"已登場":"尚未加入");
+ const facts=[["勢力",g.faction],["稀有度",g.rarity],["字",g.courtesy||"—"],["身分",role]];
+ if(u){facts.push(["等級","Lv."+u.level],["兵力",Math.max(0,Math.round(u.hp))+"／"+maxHp(n,u.level)]);if(ally)facts.push(["經驗",u.exp+"／"+(u.level*100)],["忠誠",u.loyalty])}
+ const stats=[["統率","lead"],["武勇","war"],["智略","wis"],["政治","pol"],["魅力","chm"],["運氣","luck"]];
+ if($("modalRoot").innerHTML)modalStack.push($("modalRoot").innerHTML);
+ $("modalRoot").innerHTML=`<div class="modal" onclick="if(event.target===this)closeModal()"><div class="sheet" role="dialog" aria-label="${esc(n)}武將資訊">
+ <div class="genInfoHead">${portrait(n,"bigPortrait",true)}<div class="grow"><h2 class="gold" style="font-size:26px">${esc(n)}</h2><div>${esc(g.faction)}・${esc(g.rarity)}${g.courtesy?"・字"+esc(g.courtesy):""}</div><div class="small" style="margin-top:5px">特殊戰法</div><b>✨ ${esc(g.trait)}</b></div>${doll(n,"infoDoll",true)}</div>
+ <div class="infoFacts">${facts.map(x=>`<div><span class="small">${x[0]}</span><br><b>${esc(x[1])}</b></div>`).join("")}</div>
+ <div class="statGrid">${stats.map(x=>`<div class="statRow"><span>${x[0]}</span><span class="statBar"><i style="width:${Math.min(100,val(x[1]))}%"></i></span><b>${val(x[1])}</b></div>`).join("")}</div>
+ <p style="line-height:1.75;margin:8px 0">${esc(g.bio)}</p>
+ <button style="width:100%" onclick="closeModal()">關閉</button></div></div>`}
 function curStage(){return S&&S.stage<TOTAL_STAGES?STAGES[S.lord][S.stage]:null}
 function stageVariant(st){if(st&&st.choice&&S.flags[st.choice.key])return st.choice[S.flags[st.choice.key]];return null}
 function visibleCities(){if(S.stage>=TOTAL_STAGES)return CITIES;const set=new Set(S.owned);const st=curStage();if(st)set.add(st.city);STAGES[S.lord].slice(0,S.stage+1).forEach(x=>set.add(x.city));return CITIES.filter(c=>set.has(c.name))}
@@ -390,7 +409,7 @@ function buyItem(k,c){if(S.gold<c)return msg("金錢不足。");S.gold-=c;S.item
 function recruit(n,c){if(S.gold<c)return msg("金錢不足。");S.gold-=c;const u=newUnit(n,Math.max(3,Math.round(S.stage*1.15)+3));S.party.push(u);if(S.formation.length<5)S.formation.push(n);if(!S.seen.includes(n))S.seen.push(n);closeModal();msg(`${n}加入隊伍！`);saveAuto();render()}
 function gainExp(u,n){u.exp+=n;while(u.level<99&&u.exp>=u.level*100){u.exp-=u.level*100;u.level++;u.hp=maxHp(u.name,u.level)}}
 function renderGens(){const seen=[...new Set([...(S.seen||[]),...S.party.map(u=>u.name)])].filter(n=>GENS[n]);
- $("main").innerHTML=`<div class="card"><h2 class="gold">武將（${S.party.length}人）</h2><div class="small">全名冊200位依劇情登場，未登場者不顯示。</div>${S.party.map(u=>unitRow(u)+`<div class="small" style="margin:-3px 0 8px 60px">${esc(GENS[u.name].bio)}</div>`).join("")}</div>
+ $("main").innerHTML=`<div class="card"><h2 class="gold">武將（${S.party.length}人）</h2><div class="small">全名冊200位依劇情登場，未登場者不顯示。點武將頭像可看詳細資訊。</div>${S.party.map(u=>unitRow(u)+`<div class="small" style="margin:-3px 0 8px 60px">${esc(GENS[u.name].bio)}</div>`).join("")}</div>
  <div class="card"><h3 class="gold">📖 武將圖鑑（已登場 ${seen.length}／200）</h3><div class="small">未登場 ${200-seen.length} 位不顯示姓名與頭像，登場後自動收入圖鑑。</div>
  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:8px">${seen.map(n=>`<div style="text-align:center">${portrait(n)}<div style="font-size:12px"><b>${esc(n)}</b></div><div class="small">${GENS[n].faction}・${GENS[n].rarity}</div></div>`).join("")}</div></div>`}
 function renderForm(){const adv=S.party.filter(u=>!S.formation.includes(u.name)&&stat(u,"wis")>=70);
@@ -426,8 +445,8 @@ function stratName(k,lv){const t=lv>=30?2:lv>=18?1:0;return {fire:["火計","猛
 function castleSVG(){return `<svg class="castleBg" viewBox="0 0 200 150" aria-hidden="true"><path d="M20 150 L45 92 L155 92 L180 150 Z" fill="#6e6252"/><rect x="42" y="78" width="116" height="18" fill="#e8e0cc"/><path d="M34 80 L100 56 L166 80 Z" fill="#333d4a"/><rect x="62" y="42" width="76" height="18" fill="#f0e8d4"/><path d="M54 44 L100 22 L146 44 Z" fill="#2b3442"/><rect x="80" y="14" width="40" height="14" fill="#f6efdc"/><path d="M72 16 L100 0 L128 16 Z" fill="#232c38"/><rect x="94" y="104" width="12" height="22" fill="#3a2c1e"/></svg>`}
 function drawBattle(){const b=battle;if(!b)return;$("battle").style.display="flex";
  const cur=curAlly(),mine=partyUnits(),rows=Math.max(mine.length,b.foes.length);
- const plate=(u,side)=>u?`<div class="namePlate ${side} ${side==="ally"&&cur&&u===cur?"curPlate":""}"><b>${side==="ally"&&cur&&u===cur?"▶":""}${esc(u.label||u.name)}</b><br><span class="lv">Lv.${u.level}</span> <span class="st">${stIcons(u)}</span><br><span class="hp">${Math.max(0,Math.round(u.hp))}</span></div>`:`<div></div>`;
- const fig=(u,side,i)=>u?`<div class="fighter ${u.hp<=0?"dead":""} ${side==="L"&&cur&&u===cur&&!b.animating?"cur":""} ${side==="R"&&b.pending&&u.hp>0?"targetable":""}" id="f-${side}-${i}" ${side==="R"&&b.pending?`onclick="clickFoe(${i})"`:""}>${spriteHTML(u.name,side==="L"?1:2)}</div>`:`<div></div>`;
+ const plate=(u,side)=>u?`<div class="namePlate ${side} ${side==="ally"&&cur&&u===cur?"curPlate":""}" ${side==="enemy"&&b.pending?"":`onclick="showGenInfo('${esc(u.name)}',event)" title="點看${esc(u.name)}資訊"`}><b>${side==="ally"&&cur&&u===cur?"▶":""}${esc(u.label||u.name)}</b><br><span class="lv">Lv.${u.level}</span> <span class="st">${stIcons(u)}</span><br><span class="hp">${Math.max(0,Math.round(u.hp))}</span></div>`:`<div></div>`;
+ const fig=(u,side,i)=>u?`<div class="fighter ${u.hp<=0?"dead":""} ${side==="L"&&cur&&u===cur&&!b.animating?"cur":""} ${side==="R"&&b.pending&&u.hp>0?"targetable":""}" id="f-${side}-${i}" ${side==="R"&&b.pending?`onclick="clickFoe(${i})"`:`onclick="showGenInfo('${esc(u.name)}',event)" title="點看${esc(u.name)}資訊"`}>${spriteHTML(u.name,side==="L"?1:2)}</div>`:`<div></div>`;
  const seg=(a,e)=>{const ap=a?Math.max(0,a.hp/maxHp(a.name,a.level)*50):0,ep=e?Math.max(0,e.hp/maxHp(e.name,e.level)*50):0;
   return `<div class="segWrap"><div class="segBar"><i class="a" style="width:${ap}%"></i><i class="e" style="width:${ep}%"></i></div></div>`};
  let rowHtml="";for(let i=0;i<rows;i++)rowHtml+=`<div class="brow">${plate(mine[i],"ally")}${fig(mine[i],"L",i)}${seg(mine[i],b.foes[i])}${fig(b.foes[i],"R",i)}${plate(b.foes[i],"enemy")}</div>`;
@@ -454,7 +473,7 @@ function drawBattle(){const b=battle;if(!b)return;$("battle").style.display="fle
    ${rbtn(`💣 焙烙玉(${S.items.bomb}) 敵全體傷害`,"battleAct('bomb')",!S.items.bomb)}
    ${rbtn(`📜 術法卷軸(${S.items.scroll}) 敵全體弱化`,"battleAct('scroll')",!S.items.scroll)}
    ${rbtn("返回","battle.menu='main';drawBattle()",false,true)}</div></div>`;
- else if(b.menu==="status")menu=`<div class="retroMenu"><div class="subTitle">武將一覽（不耗回合）</div>
+ else if(b.menu==="status")menu=`<div class="retroMenu"><div class="subTitle">武將一覽（不耗回合・點頭像看資訊）</div>
    ${mine.map(u=>`<div class="statusRow">${portrait(u.name)}<div><b>${esc(u.name)}</b> Lv${u.level}・${esc(GENS[u.name].trait)}<br>統${stat(u,"lead")} 武${stat(u,"war")} 智${stat(u,"wis")}｜兵力 ${Math.max(0,Math.round(u.hp))}/${maxHp(u.name,u.level)}｜經驗 ${u.exp}</div></div>`).join("")}
    ${S.advisor?`<div class="statusRow">${portrait(S.advisor)}<div><b>🧭 軍師・${esc(S.advisor)}</b><br>不上前線｜軍師計${b.advisorUsedTurn===b.turn?"本回合已用":"可用（耗士氣10）"}</div></div>`:""}
    <div class="retroGrid" style="margin-top:5px">${rbtn("返回","battle.menu='main';drawBattle()",false,true)}</div></div>`;
@@ -469,7 +488,7 @@ function drawBattle(){const b=battle;if(!b)return;$("battle").style.display="fle
    ${rbtn("防禦","battleAct('defend')").replace('class="rbtn"','class="rbtn big"')}
    ${rbtn("武將","battle.menu='status';drawBattle()").replace('class="rbtn"','class="rbtn big"')}</div></div></div>`;
  const actor=cur||mine.find(u=>u.hp>0)||mine[0];
- const actorHtml=actor?`<div class="actorBox" onclick="if(battle&&!battle.animating&&!battle.pending){battle.menu='status';drawBattle()}">${portrait(actor.name)}<div class="actorName">${esc(actor.name)}<br><span class="gold">Lv.${actor.level}</span></div><div class="small">兵力 ${Math.max(0,Math.round(actor.hp))}</div><div class="expbar"><i style="width:${Math.min(100,actor.exp/(actor.level*100)*100)}%"></i></div></div>`:`<div class="actorBox"></div>`;
+ const actorHtml=actor?`<div class="actorBox" title="點頭像看武將資訊" onclick="if(battle&&!battle.animating&&!battle.pending){battle.menu='status';drawBattle()}">${portrait(actor.name)}<div class="actorName">${esc(actor.name)}<br><span class="gold">Lv.${actor.level}</span></div><div class="small">兵力 ${Math.max(0,Math.round(actor.hp))}</div><div class="expbar"><i style="width:${Math.min(100,actor.exp/(actor.level*100)*100)}%"></i></div></div>`:`<div class="actorBox"></div>`;
  const bgCls=b.hidden?"hidden":b.phase==="攻城"?"siege":"";
  $("battle").innerHTML=`<div class="bfTitle">${esc(b.title||b.phase)}${b.phase==="攻城"?"・攻城":b.siege&&b.phase==="野戰"?"・野戰":""}</div>
  <div id="field" class="${bgCls}"><div class="bfInfo"><span class="pill">第${b.turn}回合</span><span class="pill">士氣 ${b.morale}</span><span class="pill">🐟 ${S.formationType}陣</span>${S.advisor?`<span class="pill">🧭 軍師${esc(S.advisor)}</span>`:""}${b.wallMax?`<span class="pill">🏰 城防 ${Math.max(0,b.wall)}/${b.wallMax}${b.siegeMode==="assault"?"・強攻":b.siegeMode==="surround"?"・包圍":""}</span><span class="wallbar"><i style="width:${Math.max(0,b.wall/b.wallMax*100)}%"></i></span>`:""}</div>
