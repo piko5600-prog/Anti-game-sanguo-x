@@ -17,21 +17,23 @@ main{flex:1;overflow:auto;padding:8px}#msg{padding:7px 10px;background:#241c12;b
 .fac{text-align:center;padding:12px 4px}.fac b{display:block;font-size:16px}.street{display:flex;align-items:flex-end;gap:2px;overflow:hidden;height:92px;background:linear-gradient(#7dd3fc33,#0000),linear-gradient(#3f2d1b,#241a10);border-radius:12px;padding:4px}.street img{height:84px;object-fit:contain}
 .unit{display:flex;gap:8px;align-items:center}.unit img{width:52px;height:52px;object-fit:cover;border-radius:10px}.bar{height:8px;background:#111;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#a3e635)}
 #battle{position:fixed;inset:0;background:#0b0907;z-index:20;display:none;flex-direction:column;max-width:540px;margin:auto}
-.bfInfo{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:#171310;border-bottom:2px solid #92702a;padding:7px 10px;font-size:13px}
+.bfTitle{font-size:24px;font-weight:900;color:#fbbf24;padding:10px 14px 4px;background:#241a10}
+.bfInfo{display:flex;gap:7px;flex-wrap:wrap;align-items:center;padding:6px 10px;font-size:13px}
+.bfInfo .pill{background:#111c;border:1px solid #a8a29e;border-radius:999px;padding:3px 12px}
 .bfInfo b{color:#fde047}.bfInfo .wallbar{flex:1;min-width:90px;height:9px;background:#111;border:1px solid #92702a;border-radius:99px;overflow:hidden}.bfInfo .wallbar i{display:block;height:100%;background:linear-gradient(90deg,#b45309,#f59e0b)}
-#field{flex:1;position:relative;overflow:hidden;background:linear-gradient(#7dd3fc 0 22%,#86a860 22% 30%,#4d7c0f 30% 100%)}
-#field.siege{background:linear-gradient(#57534e 0 55%,#44403c 55% 88%,#7c2d12 88% 100%)}
+#field{flex:1;position:relative;overflow:hidden;background:#173d24;margin:0 8px;border:2px solid #92702a;border-radius:14px}
+#field.siege{background:linear-gradient(#3f4a3a 0 80%,#7c2d12 100%)}
 #field.hidden{background:linear-gradient(#1e1b4b 0 40%,#312e81 40% 100%)}
 .castleBg{position:absolute;left:50%;top:2%;transform:translateX(-50%);width:62%;opacity:.9;pointer-events:none}
 .flameBand{position:absolute;left:0;right:0;bottom:0;height:26px;background:repeating-linear-gradient(90deg,#ea580c 0 14px,#facc15 14px 22px,#991b1b 22px 34px);opacity:.75;filter:blur(1px);pointer-events:none}
 .brows{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:space-around;padding:4px 2px}
-.brow{display:grid;grid-template-columns:72px 68px 1fr 68px 72px;align-items:center;min-height:0}
+.brow{display:grid;grid-template-columns:66px 56px 1fr 56px 66px;align-items:center;min-height:0}
 .namePlate{background:#111d;border:1px solid #eab30888;border-radius:8px;padding:3px 2px;text-align:center;font-size:12px;line-height:1.25}
-.namePlate.ally{border-left:4px solid #22c55e}.namePlate.enemy{border-right:4px solid #ef4444}
+.namePlate.ally{border-left:4px solid #22c55e}.namePlate.enemy{border-right:4px solid #fb923c}.namePlate.curPlate{border-color:#4ade80;box-shadow:0 0 10px #4ade80;color:#bbf7d0}.namePlate .hp{color:#fdba74;font-weight:700}.namePlate.ally .hp{color:#fff}
 .namePlate .lv{color:#fde047;font-size:11px}.namePlate .st{font-size:10px}
 .fighter{text-align:center;position:relative;transition:transform .32s;z-index:2}
-.fighter img{height:76px;max-width:68px;object-fit:contain;filter:drop-shadow(0 4px 3px #000)}
-.sprite{width:68px;height:76px;margin:auto;background-size:800% 100%;background-repeat:no-repeat;filter:drop-shadow(0 4px 3px #000)}
+.fighter img{height:60px;max-width:54px;object-fit:contain;filter:drop-shadow(0 4px 3px #000)}
+.sprite{width:54px;height:60px;margin:auto;background-size:800% 100%;background-repeat:no-repeat;filter:drop-shadow(0 4px 3px #000)}
 .fighter.cur .sprite,.fighter.cur img{outline:3px solid #fde047;border-radius:12px}
 .fighter.dead{opacity:.45;filter:grayscale(.9);transform:rotate(-72deg) translateY(8px)}
 .fighter.lungeR{transform:translateX(92px);z-index:6}.fighter.lungeL{transform:translateX(-92px);z-index:6}
@@ -39,21 +41,21 @@ main{flex:1;overflow:auto;padding:8px}#msg{padding:7px 10px;background:#241c12;b
 .fighter.guardfx .sprite{filter:brightness(1.5) drop-shadow(0 0 8px #7dd3fc)}
 .fighter.targetable{cursor:pointer}.fighter.targetable .sprite{outline:2px dashed #fca5a5;border-radius:12px}
 .segWrap{padding:0 3px}.segNums{display:flex;justify-content:space-between;font-size:11px;font-weight:700;text-shadow:0 1px 2px #000}
-.segBar{display:flex;height:11px;background:#111c;border:1px solid #000;border-radius:4px;overflow:hidden}
-.segBar .a{background:repeating-linear-gradient(90deg,#22c55e 0 9px,#14532d 9px 11px)}
-.segBar .e{background:repeating-linear-gradient(90deg,#7f1d1d 0 2px,#ef4444 2px 11px);margin-left:auto}
+.segBar{display:flex;width:100%;height:13px;background:#111c;border:1px solid #000;border-radius:4px;overflow:hidden}
+.segBar i{flex:none}.segBar .a{background:repeating-linear-gradient(90deg,#38bdf8 0 9px,#0c4a6e 9px 11px)}
+.segBar .e{background:repeating-linear-gradient(90deg,#7c2d12 0 2px,#fb923c 2px 11px);margin-left:auto}
 .floatTxt{position:absolute;left:50%;top:-6px;transform:translateX(-50%);font-weight:900;font-size:17px;color:#fff;text-shadow:0 2px 3px #000;animation:floatUp .8s forwards;z-index:9;white-space:nowrap}
 .floatTxt.heal{color:#86efac}.floatTxt.crit{color:#fde047;font-size:20px}
 @keyframes floatUp{to{transform:translate(-50%,-34px);opacity:0}}
 .slashFx{position:absolute;left:50%;top:18%;width:52px;height:52px;transform:translateX(-50%) rotate(24deg);border-right:6px solid #fff;border-radius:50%;filter:drop-shadow(0 0 6px #fde047);animation:slash .38s forwards;z-index:8;pointer-events:none}
 @keyframes slash{to{transform:translateX(-30%) rotate(64deg);opacity:0}}
 #blog{height:72px;overflow:auto;background:#171310;padding:6px 9px;font-size:13px;line-height:1.5;border-top:1px solid #92702a66}
-#bcmd{display:grid;grid-template-columns:92px 1fr;gap:7px;padding:7px;background:#100d0a;border-top:2px solid #92702a}
+#bcmd{display:grid;grid-template-columns:108px 1fr;gap:7px;padding:7px;background:#100d0a;border-top:2px solid #92702a}
 .actorBox{text-align:center;background:#1c1712;border:2px solid #92702a;border-radius:10px;padding:4px;cursor:pointer}
-.actorBox img{width:64px;height:64px;object-fit:cover;border-radius:8px}
+.actorBox img{width:92px;height:92px;object-fit:cover;border-radius:8px}
 .actorName{font-size:13px;font-weight:700;line-height:1.3}.expbar{height:7px;background:#111;border-radius:99px;overflow:hidden}.expbar i{display:block;height:100%;background:#38bdf8}
 .retroMenu{background:#171310;border:2px solid #eab308;border-radius:10px;padding:6px;box-shadow:inset 0 0 0 2px #000}
-.retroGrid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.retroGrid{display:grid;grid-template-columns:1fr 1fr;gap:5px}.retroCols{display:grid;grid-template-columns:1fr 1fr;gap:0}.retroCols .col{display:flex;flex-direction:column;gap:4px;padding:2px 6px}.retroCols .col+.col{border-left:1px solid #92702a88}.rbtn.big{font-size:17px;padding:11px 8px;background:transparent;border-color:transparent}.rbtn.sel{background:#3f3418;color:#fde047}
 .rbtn{text-align:left;background:#241c12;border:1px solid #92702a;border-radius:7px;padding:9px 8px;font-size:14px}
 .rbtn .cur{color:#fde047;display:inline-block;width:14px}
 .subTitle{color:#fde047;font-weight:700;font-size:13px;margin-bottom:5px}
@@ -65,7 +67,7 @@ select{font:inherit;padding:8px;border-radius:8px;width:100%}h1,h2,h3{margin:.2e
 .fcell{position:absolute;width:8.333%;height:6.25%;display:grid;place-items:center;font-size:13px;color:#fff9;cursor:pointer;text-shadow:0 1px 2px #000}
 .fcell.road{background:#fde04714}.fcell.goal{background:#fde04733;outline:2px solid #fde047}
 .fparty{position:absolute;width:8.333%;height:6.25%;display:grid;place-items:end center;pointer-events:none;transition:left .16s,top .16s;z-index:5}
-.fparty img{height:42px;max-width:44px;object-fit:contain;filter:drop-shadow(0 3px 2px #000)}
+.fparty img{height:50px;max-width:52px;object-fit:contain;filter:drop-shadow(0 3px 2px #000)}
 .fparty.flip img{transform:scaleX(-1)}
 .dpad{display:grid;grid-template-columns:repeat(3,52px);gap:5px;justify-content:center;margin:6px auto}
 .townScene{position:relative;aspect-ratio:624/768;border-radius:12px;overflow:hidden;background:linear-gradient(#7dd3fc55,#0000 45%),linear-gradient(#57534e 0 62%,#44403c 62%);border:1px solid #92702a66}
@@ -77,7 +79,7 @@ select{font:inherit;padding:8px;border-radius:8px;width:100%}h1,h2,h3{margin:.2e
 .townNpc img{height:48px;object-fit:contain}
 @media(max-width:380px){.lord img{width:72px;height:72px}.brow{grid-template-columns:62px 58px 1fr 58px 62px}.sprite{width:58px;height:66px}.fighter img{height:66px}.rbtn{font-size:13px;padding:8px 5px}button{padding:8px 6px}}
 </style></head><body><div id="app">
-<header><div class="row"><div class="grow"><b class="gold" style="font-size:19px">三國吞食天地X</b> <span class="small" id="ver">v6 信長式城下町・野外遇敵版</span><div class="small" id="status">選一位主公，展開天下之路</div></div><button class="btn2" id="musicBtn" onclick="toggleMusic()">🎵</button></div></header>
+<header><div class="row"><div class="grow"><b class="gold" style="font-size:19px">三國吞食天地X</b> <span class="small" id="ver">v7 信長截圖版型版</span><div class="small" id="status">選一位主公，展開天下之路</div></div><button class="btn2" id="musicBtn" onclick="toggleMusic()">🎵</button></div></header>
 <nav id="tabs" style="display:none"></nav><main id="main"></main><div id="msg">桃園、陳留、江東——天下將由誰而定？</div></div>
 <div id="battle"></div><div id="modalRoot"></div>
 <script src="data.js"></script>
@@ -277,11 +279,14 @@ function renderField(){const f=S.field;if(!f){tab="map";render();return}const ki
  let cells="";for(let y=0;y<FH;y++)for(let x=0;x<FW;x++){const t=fieldTerrain(x,y);cells+=`<div class="fcell ${t==="road"?"road":""} ${t==="goal"?"goal":""}" style="left:${x*100/FW}%;top:${y*100/FH}%" onclick="fieldTap(${x},${y})">${marks[t]||""}</div>`}
  const trailPos=i=>f.trail[Math.max(0,f.trail.length-1-i)]||[f.x,f.y];
  const party=S.formation.slice(0,5).map((n,i)=>{const p=trailPos(i);return `<div class="fparty" style="left:${p[0]*100/FW}%;top:${p[1]*100/FH}%;z-index:${6-i}">${doll(n)}</div>`}).join("");
- $("main").innerHTML=`<div class="card" style="margin-top:0"><div class="row"><b class="gold grow">🧭 野外：${f.from} → ${f.to}${f.attack?"（攻城）":""}</b><span class="small">🌾${S.food}｜步數${f.steps}</span></div>
- <div class="small">點地圖格自動尋路行走（官道遇敵少、草叢山林遇敵多）；走到頂部城門${f.attack?"開始野戰→攻城":"進城"}。${GATE_CITIES.includes(f.to)&&f.attack&&!f.gateDone?"途中有關隘守軍！":""}</div></div>
- <div id="fieldScene">${bg?`<img class="fbg" src="${bg}">`:""}${cells}${party}</div>
- <div class="grid3" style="margin-top:7px"><button onclick="fieldTap(5,0)">🏯 自動前往城門</button><button class="btn2" onclick="fieldReturn(false)">↩️ 回${f.from}</button><button class="btn2" onclick="fieldReturn(true)">🧿 遁甲符回城(${S.items.talisman})</button></div>
- <div class="dpad"><span></span><button class="btn2" onclick="fieldStep(0,-1)">▲</button><span></span><button class="btn2" onclick="fieldStep(-1,0)">◀</button><button class="btn2" onclick="fieldStep(0,1)">▼</button><button class="btn2" onclick="fieldStep(1,0)">▶</button></div>`}
+ $("main").innerHTML=`<div class="card" style="margin-top:0"><div class="row"><b class="gold grow" style="font-size:18px">🗺️ 野外行走・${stageLabel(S.stage)}（${f.from} → ${f.to}${f.attack?"・攻城":""}）</b></div>
+ <div class="row" style="margin-top:5px"><button class="btn2" onclick="fieldReturn(true)">🧿 遁甲符×${S.items.talisman}</button><span class="grow"></span><b>🌾 ${S.food.toLocaleString()}</b><span class="small">步數${f.steps}・每步耗糧2</span></div>
+ <div class="small">點地圖格自動尋路（官道遇敵8%・平原16%・移動中會遭遇敵人）；走到頂部城門${f.attack?"開始野戰→攻城":"進城"}。${GATE_CITIES.includes(f.to)&&f.attack&&!f.gateDone?"途中有關隘守軍！":""}</div></div>
+ <div id="fieldScene">${bg?`<img class="fbg" src="${bg}">`:""}${cells}
+ <div class="bldg" style="left:50%;top:4%"><span class="sign">🏯 ${f.to}</span></div>
+ <div class="bldg" style="left:16%;top:96%"><span class="sign" style="background:#166534e8">🏯 ${f.from}</span></div>${party}</div>
+ <div class="grid2" style="margin-top:7px"><button onclick="fieldTap(5,0)">🏯 自動前往${f.to}城門</button><button class="btn2" onclick="fieldReturn(false)">↩️ 回${f.from}</button></div>
+ <div class="dpad" style="grid-template-columns:repeat(3,76px)"><span></span><button class="btn2" style="font-size:22px;padding:14px" onclick="fieldStep(0,-1)">▲</button><span></span><button class="btn2" style="font-size:22px;padding:14px" onclick="fieldStep(-1,0)">◀</button><button class="btn2" style="font-size:22px;padding:14px" onclick="fieldStep(0,1)">▼</button><button class="btn2" style="font-size:22px;padding:14px" onclick="fieldStep(1,0)">▶</button></div>`}
 function fieldPath(tx,ty){const f=S.field;if(!fieldPassable(tx,ty))return null;const key=(x,y)=>x+","+y,prev={},q=[[f.x,f.y]];prev[key(f.x,f.y)]=null;
  while(q.length){const[x,y]=q.shift();if(x===tx&&y===ty){const path=[];let cur=[x,y];while(cur){path.unshift(cur);cur=prev[key(cur[0],cur[1])]}return path.slice(1)}
   for(const[dx,dy]of[[0,-1],[1,0],[0,1],[-1,0]]){const nx=x+dx,ny=y+dy;if(fieldPassable(nx,ny)&&!(key(nx,ny)in prev)){prev[key(nx,ny)]=[x,y];q.push([nx,ny])}}}return null}
@@ -300,7 +305,7 @@ function fieldMoveTo(x,y){const f=S.field;if(!f||battle)return false;if(!fieldPa
   if(Math.random()<rate){const kinds=[["山賊",[["管亥","裴元紹"],["波才","管亥"]]],["黃巾餘黨",[["波才","管亥","裴元紹"]]],["敵軍巡邏隊",[["胡車兒","張繡"],["紀靈","袁術"],["華雄","李傕"]]],["關卡士兵",[["高順","陳宮"],["顏良","文醜"]]]];
    const k=kinds[Math.floor(Math.random()*kinds.length)],foes=k[1][Math.floor(Math.random()*k[1].length)];
    const elite=Math.random()<.12;msg(`⚔️ 野外遭遇${elite?"精銳":""}${k[0]}！（每步耗糧2・官道遇敵少）`);
-   startBattle(false,foes,Math.max(2,S.stage+2+(elite?3:0)),{field:true});return false}}
+   startBattle(false,foes,Math.max(2,S.stage+2+(elite?3:0)),{field:true,title:`野外遭遇：${elite?"精銳":""}${k[0]}`});return false}}
  return true}
 function fieldArrive(){const f=S.field;stopFieldWalk();S.pos=f.to;const attack=f.attack;S.field=null;saveAuto();
  if(attack){msg(`抵達${f.to}城下，野戰開始！`);startBattle(true,null,null,{from:f.from})}else{tab="city";msg(`抵達${f.to}。`);render()}}
@@ -366,12 +371,12 @@ function mkBattle(foes,extra){return Object.assign({turn:1,log:[],foes,done:fals
 function startBattle(siege,foeNames,foeLv,opts){const st=curStage();opts=opts||{};
  const _v=foeNames?null:stageVariant(st);const names=foeNames||(_v?_v.foes:st.foes), lv=(foeLv||(_v?_v.lv:st.lv))+(S.diff||0)*3;
  battle=mkBattle(names.map(n=>{const u=newUnit(n,lv);u.hp=Math.round(maxHp(n,lv)*0.82);return u}),
-  {siege,field:!!opts.field,gate:!!opts.gate,from:opts.from||(S.owned.includes(S.pos)?S.pos:S.owned[0]),phase:siege?"野戰":opts.gate?"關隘戰":"野外遭遇"});
+  {siege,field:!!opts.field,gate:!!opts.gate,from:opts.from||(S.owned.includes(S.pos)?S.pos:S.owned[0]),title:opts.title||(siege?st.t:opts.gate?"關隘戰":"野外遭遇戰"),phase:siege?"野戰":opts.gate?"關隘戰":"野外遭遇"});
  names.forEach(n=>{if(!S.seen.includes(n))S.seen.push(n)});
  blog(siege?`⚔️ ${st.city}攻城戰・第一階段「野戰」開始！`:opts.gate?"⛩️ 關隘守軍攔路，突破關門！":"⚔️ 野外遭遇戰開始！");drawBattle();setMusicMode("battle")}
 function startHidden(){const h=HIDDEN[S.lord],lv=50+(S.diff||0)*3;
  battle=mkBattle([h.boss,...h.minions].map(n=>{const u=newUnit(n,lv);u.hp=Math.round(maxHp(n,lv)*1.15);return u}),
-  {siege:false,hidden:true,from:S.pos,phase:"亂世魔星・第一階段"});
+  {siege:false,hidden:true,from:S.pos,title:"隱藏最終關「亂世魔星」",phase:"亂世魔星・第一階段"});
  blog(`⭐ 隱藏最終關「亂世魔星」——${h.title}現身！`);drawBattle();setMusicMode("battle")}
 function blog(t){battle.log.push(t)}
 function alive(a){return a.filter(u=>u.hp>0)}
@@ -384,10 +389,10 @@ function stratName(k,lv){const t=lv>=30?2:lv>=18?1:0;return {fire:["火計","猛
 function castleSVG(){return `<svg class="castleBg" viewBox="0 0 200 150" aria-hidden="true"><path d="M20 150 L45 92 L155 92 L180 150 Z" fill="#6e6252"/><rect x="42" y="78" width="116" height="18" fill="#e8e0cc"/><path d="M34 80 L100 56 L166 80 Z" fill="#333d4a"/><rect x="62" y="42" width="76" height="18" fill="#f0e8d4"/><path d="M54 44 L100 22 L146 44 Z" fill="#2b3442"/><rect x="80" y="14" width="40" height="14" fill="#f6efdc"/><path d="M72 16 L100 0 L128 16 Z" fill="#232c38"/><rect x="94" y="104" width="12" height="22" fill="#3a2c1e"/></svg>`}
 function drawBattle(){const b=battle;if(!b)return;$("battle").style.display="flex";
  const cur=curAlly(),mine=partyUnits(),rows=Math.max(mine.length,b.foes.length);
- const plate=(u,side)=>u?`<div class="namePlate ${side}"><b>${esc(u.name)}</b><br><span class="lv">Lv${u.level}</span> <span class="st">${stIcons(u)}</span></div>`:`<div></div>`;
+ const plate=(u,side)=>u?`<div class="namePlate ${side} ${side==="ally"&&cur&&u===cur?"curPlate":""}"><b>${side==="ally"&&cur&&u===cur?"▶":""}${esc(u.name)}</b><br><span class="lv">Lv.${u.level}</span> <span class="st">${stIcons(u)}</span><br><span class="hp">${Math.max(0,Math.round(u.hp))}</span></div>`:`<div></div>`;
  const fig=(u,side,i)=>u?`<div class="fighter ${u.hp<=0?"dead":""} ${side==="L"&&cur&&u===cur&&!b.animating?"cur":""} ${side==="R"&&b.pending&&u.hp>0?"targetable":""}" id="f-${side}-${i}" ${side==="R"&&b.pending?`onclick="clickFoe(${i})"`:""}>${spriteHTML(u.name,side==="L"?1:2)}</div>`:`<div></div>`;
  const seg=(a,e)=>{const ap=a?Math.max(0,a.hp/maxHp(a.name,a.level)*50):0,ep=e?Math.max(0,e.hp/maxHp(e.name,e.level)*50):0;
-  return `<div class="segWrap"><div class="segNums"><span>${a?Math.max(0,Math.round(a.hp)):""}</span><span>${e?Math.max(0,Math.round(e.hp)):""}</span></div><div class="segBar"><i class="a" style="width:${ap}%"></i><i class="e" style="width:${ep}%"></i></div></div>`};
+  return `<div class="segWrap"><div class="segBar"><i class="a" style="width:${ap}%"></i><i class="e" style="width:${ep}%"></i></div></div>`};
  let rowHtml="";for(let i=0;i<rows;i++)rowHtml+=`<div class="brow">${plate(mine[i],"ally")}${fig(mine[i],"L",i)}${seg(mine[i],b.foes[i])}${fig(b.foes[i],"R",i)}${plate(b.foes[i],"enemy")}</div>`;
  const rbtn=(label,fn,dis,sel)=>`<button class="rbtn" ${dis?"disabled":""} onclick="${fn}"><span class="cur">${sel?"▶":""}</span>${label}</button>`;
  let menu="";
@@ -416,18 +421,24 @@ function drawBattle(){const b=battle;if(!b)return;$("battle").style.display="fle
    ${mine.map(u=>`<div class="statusRow">${portrait(u.name)}<div><b>${esc(u.name)}</b> Lv${u.level}・${esc(GENS[u.name].trait)}<br>統${stat(u,"lead")} 武${stat(u,"war")} 智${stat(u,"wis")}｜兵力 ${Math.max(0,Math.round(u.hp))}/${maxHp(u.name,u.level)}｜經驗 ${u.exp}</div></div>`).join("")}
    ${S.advisor?`<div class="statusRow">${portrait(S.advisor)}<div><b>🧭 軍師・${esc(S.advisor)}</b><br>不上前線｜軍師計${b.advisorUsedTurn===b.turn?"本回合已用":"可用（耗士氣10）"}</div></div>`:""}
    <div class="retroGrid" style="margin-top:5px">${rbtn("返回","battle.menu='main';drawBattle()",false,true)}</div></div>`;
- else menu=`<div class="retroMenu"><div class="retroGrid">
-   ${rbtn("⚔️ 攻擊","battleAct('atk')",false,true)}${rbtn("🔥 策略","battle.menu='strat';drawBattle()")}
-   ${rbtn("🎒 道具","battle.menu='item';drawBattle()")}${rbtn("🛡️ 防禦","battleAct('defend')")}
-   ${rbtn("💥 總攻擊","battleAct('all')")}${rbtn("🧭 軍師計","battle.menu='advisor';drawBattle()",!S.advisor||b.advisorUsedTurn===b.turn||b.morale<10)}
-   ${rbtn("👥 武將","battle.menu='status';drawBattle()")}${rbtn("🏃 撤退","battleAct('run')")}</div></div>`;
+ else menu=`<div class="retroMenu"><div class="retroCols">
+   <div class="col">${rbtn("戰鬥","",true,true).replace('class="rbtn"','class="rbtn big sel"')}
+   ${rbtn("總攻擊","battleAct('all')").replace('class="rbtn"','class="rbtn big"')}
+   ${rbtn("🧭 軍師計","battle.menu='advisor';drawBattle()",!S.advisor||b.advisorUsedTurn===b.turn||b.morale<10).replace('class="rbtn"','class="rbtn big"')}
+   ${rbtn("撤退","battleAct('run')").replace('class="rbtn"','class="rbtn big"')}</div>
+   <div class="col">${rbtn("攻擊","battleAct('atk')").replace('class="rbtn"','class="rbtn big"')}
+   ${rbtn("策略","battle.menu='strat';drawBattle()").replace('class="rbtn"','class="rbtn big"')}
+   ${rbtn("道具","battle.menu='item';drawBattle()").replace('class="rbtn"','class="rbtn big"')}
+   ${rbtn("防禦","battleAct('defend')").replace('class="rbtn"','class="rbtn big"')}
+   ${rbtn("武將","battle.menu='status';drawBattle()").replace('class="rbtn"','class="rbtn big"')}</div></div></div>`;
  const actor=cur||mine.find(u=>u.hp>0)||mine[0];
- const actorHtml=actor?`<div class="actorBox" onclick="if(battle&&!battle.animating&&!battle.pending){battle.menu='status';drawBattle()}">${portrait(actor.name)}<div class="actorName">${esc(actor.name)} <span class="gold">Lv${actor.level}</span></div><div class="small">${cur?"行動中":"敵軍行動"}</div><div class="expbar"><i style="width:${Math.min(100,actor.exp/(actor.level*100)*100)}%"></i></div></div>`:`<div class="actorBox"></div>`;
+ const actorHtml=actor?`<div class="actorBox" onclick="if(battle&&!battle.animating&&!battle.pending){battle.menu='status';drawBattle()}">${portrait(actor.name)}<div class="actorName">${esc(actor.name)}<br><span class="gold">Lv.${actor.level}</span></div><div class="small">兵力 ${Math.max(0,Math.round(actor.hp))}</div><div class="expbar"><i style="width:${Math.min(100,actor.exp/(actor.level*100)*100)}%"></i></div></div>`:`<div class="actorBox"></div>`;
  const bgCls=b.hidden?"hidden":b.phase==="攻城"?"siege":"";
- $("battle").innerHTML=`<div class="bfInfo"><b>${esc(b.phase)}</b><span>第${b.turn}回合</span><span>士氣 ${b.morale}</span><span>${S.formationType}陣</span>${S.advisor?`<span>🧭 軍師 ${esc(S.advisor)}</span>`:""}${b.wallMax?`<span>🏰 城防 ${Math.max(0,b.wall)}/${b.wallMax}${b.siegeMode==="assault"?"・強攻":b.siegeMode==="surround"?"・包圍":""}</span><span class="wallbar"><i style="width:${Math.max(0,b.wall/b.wallMax*100)}%"></i></span><span>🎯 擊敗全部守將</span>`:""}</div>
- <div id="field" class="${bgCls}">${b.phase==="攻城"?castleSVG()+'<div class="flameBand"></div>':""}<div class="brows">${rowHtml}</div></div>
- <div id="blog">${b.log.slice(-6).map(esc).join("<br>")}</div>
- <div id="bcmd">${actorHtml}${menu}</div>`;
+ $("battle").innerHTML=`<div class="bfTitle">${esc(b.title||b.phase)}${b.phase==="攻城"?"・攻城":b.siege&&b.phase==="野戰"?"・野戰":""}</div>
+ <div id="field" class="${bgCls}"><div class="bfInfo"><span class="pill">第${b.turn}回合</span><span class="pill">士氣 ${b.morale}</span><span class="pill">🐟 ${S.formationType}陣</span>${S.advisor?`<span class="pill">🧭 軍師${esc(S.advisor)}</span>`:""}${b.wallMax?`<span class="pill">🏰 城防 ${Math.max(0,b.wall)}/${b.wallMax}${b.siegeMode==="assault"?"・強攻":b.siegeMode==="surround"?"・包圍":""}</span><span class="wallbar"><i style="width:${Math.max(0,b.wall/b.wallMax*100)}%"></i></span>`:""}</div>
+ ${b.phase==="攻城"?castleSVG():""}<div class="brows" style="height:calc(100% - 92px)">${rowHtml}</div><div class="flameBand"></div></div>
+ <div id="bcmd">${actorHtml}${menu}</div>
+ <div id="blog">${b.log.slice(-4).map(esc).join("<br>")}</div>`;
  $("blog").scrollTop=99999}
 function chooseSiege(m){const b=battle;b.siegeMode=m;b.siegeChoice=false;
  blog(m==="assault"?"🔥 強攻！我方武勇加成，城防受損加快。":"🏰 包圍！我方智略加成，逐回合耗損城防與守軍。");
