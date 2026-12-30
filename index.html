@@ -25,7 +25,7 @@ main{flex:1;overflow:auto;padding:8px}#msg{padding:7px 10px;background:#241c12;b
 select{font:inherit;padding:8px;border-radius:8px;width:100%}h1,h2,h3{margin:.2em 0}.tag{display:inline-block;padding:1px 7px;border-radius:99px;background:#444;font-size:11px}
 @media(max-width:380px){.lord img{width:72px;height:72px}.fighter img{height:68px}button{padding:8px 6px}}
 </style></head><body><div id="app">
-<header><div class="row"><div class="grow"><b class="gold" style="font-size:19px">三國吞食天地X</b> <span class="small" id="ver">一期 v1</span><div class="small" id="status">選一位主公，展開天下之路</div></div><button class="btn2" id="musicBtn" onclick="toggleMusic()">🎵</button></div></header>
+<header><div class="row"><div class="grow"><b class="gold" style="font-size:19px">三國吞食天地X</b> <span class="small" id="ver">二期 v2</span><div class="small" id="status">選一位主公，展開天下之路</div></div><button class="btn2" id="musicBtn" onclick="toggleMusic()">🎵</button></div></header>
 <nav id="tabs" style="display:none"></nav><main id="main"></main><div id="msg">桃園、陳留、江東——天下將由誰而定？</div></div>
 <div id="battle"></div><div id="modalRoot"></div>
 <script src="data.js"></script>
@@ -54,22 +54,75 @@ shu:[
 {t:"虎牢關三英戰呂布",city:"洛陽",foes:["呂布","華雄"],lv:8,intro:"人中呂布，馬中赤兔！三英聯手迎戰。"},
 {t:"汜水關討董",city:"許昌",foes:["董卓","李傕","郭汜"],lv:9,intro:"董卓遷都長安，追擊其殿後軍。"},
 {t:"徐州讓城",city:"徐州",foes:["袁術","紀靈"],lv:10,intro:"陶謙三讓徐州，先退袁術來犯之軍。",join:"簡雍"},
-{t:"小沛呂布",city:"下邳",foes:["呂布","陳宮","高順"],lv:12,intro:"呂布反客為主，第一章最終決戰！",join:"孫乾"}],
+{t:"小沛呂布",city:"下邳",foes:["呂布","陳宮","高順"],lv:12,intro:"呂布反客為主，第一章最終決戰！",join:"孫乾"} ,{t:"許昌寄曹",city:"許昌",foes:["曹仁","許褚"],lv:13,intro:"寄居許昌，曹操以禮相待卻暗中監視，須穩住陣腳。"},
+{t:"衣帶詔事發",city:"洛陽",foes:["曹操","程昱"],lv:14,intro:"衣帶詔事洩，劉備借征袁術之名脫離許昌。"},
+{t:"下邳白門樓",city:"下邳",foes:["呂布","陳宮","高順"],lv:15,intro:"白門樓擒呂布，徐州局勢再變。"},
+{t:"汝南會合",city:"汝南",foes:["蔡瑁","蒯越"],lv:16,intro:"汝南黃巾餘部與劉闢響應，關羽千里來尋。",join:"周倉"},
+{t:"過五關斬六將",city:"官渡",foes:["顏良","文醜","許褚"],lv:17,intro:"關羽護嫂千里走單騎，連破曹軍關卡。"},
+{t:"古城會",city:"汝南",foes:["蔡瑁","蒯越","黃祖"],lv:18,intro:"古城相會，桃園兄弟重聚，第二章完結。",join:"廖化"},
+{t:"新野火燒博望",city:"宛城",foes:["夏侯惇","于禁","李典"],lv:19,intro:"徐庶獻計火燒博望坡，初勝曹軍。",join:"徐庶"},
+{t:"三顧茅廬",city:"襄陽",foes:["蔡瑁","蒯越"],lv:20,intro:"三顧茅廬，臥龍諸葛亮出山，八陣將成。",join:"諸葛亮"},
+{t:"長坂坡",city:"江陵",foes:["曹操","許褚","張遼"],lv:21,intro:"長坂坡趙雲七進七出，張飛據水斷橋。",join:"趙雲"},
+{t:"赤壁借東風",city:"柴桑",foes:["曹操","程昱","荀攸"],lv:22,intro:"孫劉聯軍赤壁火攻，借東風破曹軍水寨。"},
+{t:"荊州四郡",city:"長沙",foes:["黃祖","劉表"],lv:23,intro:"平定荊南四郡，黃忠魏延歸心。",join:"黃忠"},
+{t:"入川前哨",city:"江陵",foes:["劉璋","張任"],lv:24,intro:"龐統獻策入川，益州之門開啟，第三章完結。",join:"龐統"},
+{t:"涪城會劉璋",city:"梓潼",foes:["劉璋","張任","嚴顏"],lv:25,intro:"涪城相會，劉璋闇弱，益州群臣離心。"},
+{t:"雒城鳳雛分歧",city:"梓潼",foes:["張任","嚴顏"],lv:26,intro:"落鳳坡前，龐統命運在此一線。",choice:{key:"pangtong",title:"命運分歧：落鳳坡",a:{label:"史實：鳳雛殞命",desc:"龐統殞命落鳳坡，劉備悲痛進軍，獲軍資補償。",foes:["張任","嚴顏"],lv:26,remove:"龐統",gold:1500,end:"史實路線：龐統殞命，法正接掌謀主。"},b:{label:"if：鳳雛存活",desc:"識破埋伏硬闖落鳳坡，敵軍增援，龐統存活。",foes:["張任","嚴顏","劉璋"],lv:28,gold:800,end:"if路線：龐統存活，臥龍鳳雛齊聚！"}},join:"法正"},
+{t:"成都受降",city:"成都",foes:["劉璋","張任","嚴顏"],lv:27,intro:"成都開城，劉備領益州牧。",join:"魏延"},
+{t:"漢中定軍山",city:"漢中",foes:["夏侯淵","張郃","郭淮"],lv:28,intro:"黃忠定軍山斬夏侯淵，漢中歸蜀。",join:"馬超"},
+{t:"襄樊水淹七軍",city:"襄陽",foes:["于禁","龐德","曹仁"],lv:29,intro:"關羽水淹七軍，威震華夏。"},
+{t:"荊州守衛戰",city:"江陵",foes:["呂蒙","陸遜","甘寧"],lv:30,intro:"東吳白衣渡江來襲，荊州守衛戰，第四章完結。"}],
 wei:[
 {t:"陳留起兵",city:"陳留",foes:["李傕","郭汜"],lv:3,intro:"曹操散家財起兵，先清陳留周邊董卓軍。"},
 {t:"汜水關斬華雄",city:"許昌",foes:["華雄","李傕"],lv:5,intro:"華雄連斬盟軍大將，曹營迎戰。"},
 {t:"虎牢關呂布",city:"洛陽",foes:["呂布","董卓"],lv:8,intro:"十八路諸侯會戰虎牢，呂布天下無雙。"},
 {t:"追擊董卓",city:"宛城",foes:["董卓","張繡"],lv:9,intro:"董卓西逃，曹操孤軍追擊。"},
 {t:"兗州呂布之亂",city:"濮陽",foes:["呂布","陳宮"],lv:10,intro:"呂布襲兗州，濮陽攻防戰。",join:"樂進"},
-{t:"濮陽決戰",city:"官渡",foes:["呂布","高順","陳宮"],lv:12,intro:"奪回兗州根基，第一章最終決戰！",join:"荀彧"}],
+{t:"濮陽決戰",city:"官渡",foes:["呂布","高順","陳宮"],lv:12,intro:"奪回兗州根基，第一章最終決戰！",join:"荀彧"} ,{t:"許昌迎獻帝",city:"許昌",foes:["李傕","郭汜"],lv:13,intro:"迎獻帝都許昌，挾天子以令諸侯。",join:"典韋"},
+{t:"宛城張繡分歧",city:"宛城",foes:["張繡","胡車兒","賈詡"],lv:14,intro:"宛城夜襲，典韋命運在此一線。",choice:{key:"dianwei",title:"命運分歧：宛城夜襲",a:{label:"史實：典韋殞命",desc:"典韋死戰護主，曹操脫險，獲軍資補償。",foes:["張繡","胡車兒"],lv:14,remove:"典韋",gold:1500,end:"史實路線：典韋殞命，曹操痛哭祭之。"},b:{label:"if：典韋存活",desc:"提前戒備硬撼夜襲，敵軍更強，典韋存活。",foes:["張繡","胡車兒","賈詡"],lv:16,gold:800,end:"if路線：典韋存活，古之惡來續護曹營！"}},join:"賈詡"},
+{t:"下邳擒呂布",city:"下邳",foes:["呂布","陳宮","高順"],lv:15,intro:"水淹下邳，白門樓擒呂布。"},
+{t:"白馬斬顏良",city:"官渡",foes:["顏良","文醜","袁紹"],lv:16,intro:"關羽白馬坡斬顏良，解白馬之圍。"},
+{t:"延津誅文醜",city:"官渡",foes:["文醜","審配","郭圖"],lv:17,intro:"延津誘敵，文醜授首。",join:"許褚"},
+{t:"官渡決戰",city:"官渡",foes:["袁紹","審配","郭圖"],lv:18,intro:"火燒烏巢，官渡大捷，第二章完結。",join:"張郃"},
+{t:"倉亭破袁軍",city:"鄴",foes:["袁紹","田豐","沮授"],lv:19,intro:"倉亭再破袁軍，河北門戶洞開。"},
+{t:"鄴城攻防",city:"鄴",foes:["審配","郭圖","許攸"],lv:20,intro:"決水淹鄴，袁氏基業崩解。",join:"曹丕"},
+{t:"柳城征烏桓",city:"涿郡",foes:["公孫瓚","田豐","沮授"],lv:21,intro:"郭嘉遺計定遼東，張遼斬蹋頓。",join:"張遼"},
+{t:"荊州劉表",city:"襄陽",foes:["劉表","蔡瑁","蒯越"],lv:22,intro:"劉表病逝，荊州不戰而降。"},
+{t:"長坂坡追劉備",city:"江陵",foes:["趙雲","張飛","關羽"],lv:23,intro:"虎豹騎追劉備於長坂，趙雲張飛斷後。"},
+{t:"江陵整軍",city:"江陵",foes:["周瑜","甘寧","黃蓋"],lv:24,intro:"江陵整軍水師，赤壁大戰將至，第三章完結。",join:"曹仁"},
+{t:"赤壁水戰",city:"柴桑",foes:["周瑜","黃蓋","甘寧"],lv:25,intro:"連環船鎖江，黃蓋詐降火攻將至。"},
+{t:"赤壁命運分歧",city:"柴桑",foes:["關羽","張飛","趙雲"],lv:26,intro:"赤壁火起，曹操命運在此一線。",choice:{key:"chibi_wei",title:"命運分歧：赤壁",a:{label:"史實：敗走華容道",desc:"火燒赤壁敗走華容，關羽義釋曹操。",foes:["關羽","張飛","趙雲"],lv:26,gold:1200,end:"史實路線：敗走華容道，關羽義釋。"},b:{label:"if：連環計反制",desc:"識破詐降反制火攻，迎戰周瑜主力。",foes:["周瑜","魯肅","陸遜"],lv:28,gold:2200,end:"if路線：赤壁反制成功，江東震動！"}}},
+{t:"合肥張遼威震逍遙津",city:"合肥",foes:["孫權","甘寧","凌統"],lv:27,intro:"張遼八百破十萬，威震逍遙津。"},
+{t:"潼關戰馬超",city:"長安",foes:["馬超","韓遂","馬騰"],lv:28,intro:"渭水之戰，曹操割鬚棄袍。"},
+{t:"渭南離間韓遂",city:"安定",foes:["韓遂","馬超","馬騰"],lv:29,intro:"賈詡離間計，西涼聯軍自亂。"},
+{t:"漢中張魯",city:"漢中",foes:["張魯","嚴顏","張任"],lv:30,intro:"平定漢中張魯，第四章完結。",join:"夏侯淵"}],
 wu:[
 {t:"長沙討董",city:"長沙",foes:["華雄","董卓"],lv:3,intro:"江東猛虎孫堅討董，孫權承父兄之志。",join:"程普"},
 {t:"洛陽玉璽",city:"洛陽",foes:["董卓","李傕","郭汜"],lv:5,intro:"傳國玉璽現世，董卓軍追擊。"},
 {t:"襄陽黃祖",city:"襄陽",foes:["黃祖","蔡瑁"],lv:8,intro:"黃祖據襄陽，江東誓報父仇。",join:"韓當"},
 {t:"江東平定",city:"吳郡",foes:["袁術","紀靈"],lv:9,intro:"平定江東，奠定基業。",join:"黃蓋"},
 {t:"皖城之戰",city:"柴桑",foes:["劉表","黃祖"],lv:10,intro:"西進皖城，擴張江東版圖。",join:"太史慈"},
-{t:"孫權繼位",city:"建業",foes:["袁術","紀靈","黃祖"],lv:12,intro:"兄長殞命，孫權繼位守江東！",join:"張昭"}]};
-const RECRUIT={shu:[["簡雍",0],["孫乾",0],["麋竺",3],["周倉",4],["廖化",5]],wei:[["樂進",1],["李典",1],["于禁",3],["郭嘉",5],["荀攸",5]],wu:[["程普",0],["韓當",0],["黃蓋",1],["祖茂",2],["張昭",4],["張紘",5]]};
+{t:"孫權繼位",city:"建業",foes:["袁術","紀靈","黃祖"],lv:12,intro:"兄長殞命，孫權繼位守江東！",join:"張昭"} ,{t:"山越平定",city:"會稽",foes:["袁術","紀靈"],lv:13,intro:"平定山越，江東後方穩固。",join:"凌統"},
+{t:"江夏黃祖復仇",city:"江陵",foes:["黃祖","蔡瑁"],lv:14,intro:"甘寧百騎劫曹營前，先破黃祖報父仇。",join:"甘寧"},
+{t:"合肥張遼",city:"合肥",foes:["張遼","李典","樂進"],lv:15,intro:"合肥城下，張遼威震逍遙津。"},
+{t:"濡須口對峙",city:"合肥",foes:["曹操","許褚","張遼"],lv:16,intro:"濡須口水寨，孫權親征拒曹。",join:"徐盛"},
+{t:"荊州借地事件",city:"襄陽",foes:["劉備","關羽","諸葛亮"],lv:17,intro:"借荊州之爭，孫劉暗流洶湧。"},
+{t:"益陽關羽對峙",city:"長沙",foes:["關羽","黃忠","魏延"],lv:18,intro:"單刀赴會後，益陽對峙，第二章完結。",join:"呂蒙"},
+{t:"赤壁火攻",city:"柴桑",foes:["曹操","程昱","荀攸"],lv:19,intro:"周瑜黃蓋火攻赤壁，曹軍大敗。"},
+{t:"南郡爭奪曹仁",city:"江陵",foes:["曹仁","牛金","徐晃"],lv:20,intro:"周瑜南郡戰曹仁，中箭詐死誘敵。"},
+{t:"荊州四郡爭奪",city:"長沙",foes:["劉備","趙雲","張飛"],lv:21,intro:"孫劉爭荊南，陸遜初露鋒芒。"},
+{t:"入川未果",city:"永安",foes:["劉璋","張任","嚴顏"],lv:22,intro:"西進益州未果，轉守荊州。",join:"陸遜"},
+{t:"合肥再戰",city:"合肥",foes:["張遼","李典","樂進"],lv:23,intro:"再攻合肥，雪逍遙津之恥。"},
+{t:"逍遙津雪恥",city:"合肥",foes:["張遼","曹仁","滿寵"],lv:24,intro:"合肥攻防再起，第三章完結。",join:"丁奉"},
+{t:"襄樊觀戰",city:"襄陽",foes:["關羽","關平","周倉"],lv:25,intro:"關羽北伐襄樊，東吳伺機而動。"},
+{t:"白衣渡江",city:"江陵",foes:["關平","廖化","麋芳"],lv:26,intro:"呂蒙白衣渡江，偷襲荊州。"},
+{t:"麥城關羽",city:"江陵",foes:["關羽","關平","周倉"],lv:27,intro:"關羽敗走麥城，荊州易主。"},
+{t:"荊州命運分歧",city:"江陵",foes:["劉備","張飛","趙雲"],lv:28,intro:"奪荊州後，孫劉關係在此一線。",choice:{key:"jingzhou_wu",title:"命運分歧：荊州",a:{label:"史實：奪荊州與蜀反目",desc:"據荊州迎戰蜀軍報復，呂蒙病逝之兆。",foes:["劉備","張飛","趙雲"],lv:28,gold:1500,end:"史實路線：奪荊州，孫劉反目。"},b:{label:"if：聯盟共抗曹操",desc:"與劉備聯盟，合力迎戰曹軍南下。",foes:["曹操","曹仁","徐晃"],lv:30,gold:2200,end:"if路線：孫劉聯盟共抗曹操，呂蒙存活！"}}},
+{t:"夷陵陸遜火燒連營",city:"永安",foes:["劉備","黃忠","魏延"],lv:29,intro:"陸遜火燒連營七百里，蜀軍大敗。"},
+{t:"江陵戰曹真",city:"江陵",foes:["曹真","曹休","滿寵"],lv:30,intro:"曹真南征江陵，東吳守土，第四章完結。"}]};
+const RECRUIT={shu:[["簡雍",0],["孫乾",0],["麋竺",3],["周倉",4],["廖化",5],["伊籍",14],["馬良",16],["劉封",18],["關平",20],["王平",22]],wei:[["樂進",1],["李典",1],["于禁",3],["郭嘉",5],["荀攸",5],["曹丕",14],["徐晃",16],["張遼",22],["夏侯淵",23]],wu:[["程普",0],["韓當",0],["黃蓋",1],["祖茂",2],["張昭",4],["張紘",5],["周泰",7],["陳武",10],["董襲",12],["朱然",16],["潘璋",20],["賀齊",22]]};
+const TOTAL_STAGES=24, CHAP_NAMES=["桃園結義","寄人籬下","三顧茅廬","入川建業"];
+function chapOf(st){return Math.floor(st/6)+1} function stageLabel(st){return st>=TOTAL_STAGES?"第四章完成":`第${chapOf(st)}章第${st%6+1}關`}
 let S=null,tab="map",battle=null;
 function portrait(n,cls){return PORTRAITS[n]?`<img class="${cls||""}" src="${PORTRAITS[n]}" alt="${esc(n)}">`:`<div class="${cls||""}" style="display:grid;place-items:center;background:#444;border-radius:50%">${esc(n[0]||"?")}</div>`}
 function doll(n,cls){return DOLLS[n]?`<img class="${cls||""}" src="${DOLLS[n]}" alt="${esc(n)}">`:portrait(n,cls)}
@@ -77,23 +130,24 @@ function newUnit(name,lv){const g=GENS[name];return{name,level:lv||1,exp:0,hp:ma
 function maxHp(name,lv){const g=GENS[name]||{lead:50,war:50};return Math.round(420+g.lead*6+g.war*3+(lv-1)*55)}
 function stat(u,k){const g=GENS[u.name];return Math.min(150,Math.round(g[k]+(u.level-1)*(0.25+g[k]/140)))}
 function saveAuto(){if(S)localStorage.setItem("sangokux_auto",JSON.stringify(S))}
-function loadKey(k){try{const d=JSON.parse(localStorage.getItem(k));return d&&d.lord&&Array.isArray(d.party)?d:null}catch(e){return null}}
-function startLord(key){const L=LORDS[key];S={lord:key,stage:0,gold:1800,food:2200,year:184,month:2,pos:L.start,owned:[L.start],party:[],formation:[],advisor:null,formationType:"魚鱗",items:{heal:3,talisman:1},weaponLv:0,seen:[],msg:""};S.party=L.party.map(n=>newUnit(n,n===L.name?5:4));S.formation=[...L.party];S.seen=[...L.party];saveAuto();tab="map";msg(`${L.name}於${L.start}起兵！第一章開始。`);render();story("第一章",STAGES[key][0].t+"——"+STAGES[key][0].intro)}
+function loadKey(k){try{const d=JSON.parse(localStorage.getItem(k));if(!d||!d.lord||!Array.isArray(d.party))return null;d.flags=d.flags||{};d.items=d.items||{heal:3,talisman:1};d.formation=d.formation||d.party.map(u=>u.name).slice(0,5);d.owned=d.owned||[d.pos];d.seen=d.seen||d.party.map(u=>u.name);return d}catch(e){return null}}
+function startLord(key){const L=LORDS[key];S={lord:key,stage:0,gold:1800,food:2200,year:184,month:2,pos:L.start,owned:[L.start],party:[],formation:[],advisor:null,formationType:"魚鱗",items:{heal:3,talisman:1},weaponLv:0,seen:[],flags:{},msg:""};S.party=L.party.map(n=>newUnit(n,n===L.name?5:4));S.formation=[...L.party];S.seen=[...L.party];saveAuto();tab="map";msg(`${L.name}於${L.start}起兵！第一章開始。`);render();story("第一章",STAGES[key][0].t+"——"+STAGES[key][0].intro)}
 function msg(t){if(S)S.msg=t;$("msg").textContent=t;saveAuto()}
 function story(t,x){$("modalRoot").innerHTML=`<div class="modal"><div class="sheet"><h2 class="gold">${esc(t)}</h2><p style="line-height:1.8">${esc(x)}</p><button style="width:100%" onclick="closeModal()">繼續</button></div></div>`}
 function closeModal(){$("modalRoot").innerHTML=""}
-function curStage(){return S&&S.stage<6?STAGES[S.lord][S.stage]:null}
+function curStage(){return S&&S.stage<TOTAL_STAGES?STAGES[S.lord][S.stage]:null}
+function stageVariant(st){if(st&&st.choice&&S.flags[st.choice.key])return st.choice[S.flags[st.choice.key]];return null}
 function visibleCities(){const set=new Set(S.owned);const st=curStage();if(st)set.add(st.city);STAGES[S.lord].slice(0,S.stage+1).forEach(x=>set.add(x.city));return CITIES.filter(c=>set.has(c.name))}
 function render(){
  const tabs=$("tabs");
  if(!S){tabs.style.display="none";$("status").textContent="選一位主公，展開天下之路";
-  $("main").innerHTML=`<div class="card" style="text-align:center"><h1 class="gold">三國吞食天地X</h1><div class="small">一期：三主公・第一章各6關・200位武將</div></div>
+  $("main").innerHTML=`<div class="card" style="text-align:center"><h1 class="gold">三國吞食天地X</h1><div class="small">二期：三主公・第一至四章各24關・命運分歧・200位武將</div></div>
   ${Object.entries(LORDS).map(([k,L])=>`<div class="card lord" onclick="startLord('${k}')" style="border-color:${L.color}"><div class="row" style="justify-content:center">${portrait(L.name)}${doll(L.name,"doll")}</div><h2 style="color:${L.color}">${L.name}（${L.faction}）${L.diff}</h2><div>${L.slogan}</div><div class="small">起始：${L.start}｜夥伴：${L.party.slice(1).join("、")}<br>${L.trait}</div><button style="margin-top:8px;background:${L.color};color:#111">選擇${L.name}</button></div>`).join("")}
-  <div class="card"><h3>讀取紀錄</h3><div class="grid3">${[1,2,3].map(i=>{const d=loadKey("sangokux_slot"+i);return `<button class="btn2" ${d?"":"disabled"} onclick="loadSlot(${i})">欄位${i}<br><span class="small">${d?LORDS[d.lord].name+"・第"+(Math.min(d.stage,5)+1)+"關":"空"}</span></button>`}).join("")}</div>
+  <div class="card"><h3>讀取紀錄</h3><div class="grid3">${[1,2,3].map(i=>{const d=loadKey("sangokux_slot"+i);return `<button class="btn2" ${d?"":"disabled"} onclick="loadSlot(${i})">欄位${i}<br><span class="small">${d?LORDS[d.lord].name+"・"+stageLabel(d.stage):"空"}</span></button>`}).join("")}</div>
   ${loadKey("sangokux_auto")?`<button style="width:100%;margin-top:8px" onclick="continueAuto()">繼續自動存檔</button>`:""}</div>`;return}
  tabs.style.display="grid";tabs.innerHTML=[["map","🗺️地圖"],["city","🏯城鎮"],["gens","👥武將"],["form","⚔️編成"],["save","💾存檔"]].map(x=>`<button class="${tab===x[0]?"on":""}" onclick="tab='${x[0]}';render()">${x[1]}</button>`).join("");
  const L=LORDS[S.lord],st=curStage();
- $("status").innerHTML=`<span style="color:${L.color}"><b>${L.name}</b></span> ${S.year}年${S.month}月｜💰${S.gold} 🌾${S.food}｜${S.pos}｜${st?`第一章第${S.stage+1}關「${st.t}」`:"第一章完成"}`;
+ $("status").innerHTML=`<span style="color:${L.color}"><b>${L.name}</b></span> ${S.year}年${S.month}月｜💰${S.gold} 🌾${S.food}｜${S.pos}｜${st?`${stageLabel(S.stage)}「${st.t}」`:"第四章完成（二期）"}`;
  if(S.msg)$("msg").textContent=S.msg;
  if(tab==="map")renderMap();else if(tab==="city")renderCity();else if(tab==="gens")renderGens();else if(tab==="form")renderForm();else renderSave();
 }
@@ -101,10 +155,11 @@ function renderMap(){const st=curStage(),vis=visibleCities();
  $("main").innerHTML=`<div id="mapWrap">${MAPIMG?`<img id="mapImg" src="${MAPIMG}">`:""}
  ${vis.map(c=>`<button class="city ${S.owned.includes(c.name)?"owned":""} ${st&&st.city===c.name?"target":""} ${S.pos===c.name?"cur":""}" style="left:${c.x}%;top:${c.y}%" onclick="clickCity('${c.name}')">${S.owned.includes(c.name)?"🏯":"⚔️"}${c.name}</button>`).join("")}
  <div id="partyTrail" style="left:${CITY[S.pos].x}%;top:${CITY[S.pos].y}%">${S.formation.slice(0,5).map(n=>doll(n)).join("")}</div></div>
- <div class="card">${st?`<h3 class="gold">目標：${st.city}「${st.t}」</h3><div class="small">${st.intro}<br>敵將：${st.foes.join("、")}（Lv${st.lv}）</div><button style="width:100%;margin-top:8px" onclick="travelTo('${st.city}',true)">⚔️ 前往攻城（野戰→攻城）</button>`:`<h3 class="gold">🎉 第一章完成！</h3><div>三線第一章已通關，二期將開放第二至四章。可回城鎮整備、招賢與存檔。</div>`}
+ <div class="card">${st?`<h3 class="gold">目標：${st.city}「${st.t}」</h3><div class="small">${st.intro}${st.choice?`<br>⚖️ ${st.choice.title}（攻城時抉擇）`:""}<br>敵將：${(stageVariant(st)?.foes||st.foes).join("、")}（Lv${stageVariant(st)?.lv||st.lv}）</div><button style="width:100%;margin-top:8px" onclick="travelTo('${st.city}',true)">⚔️ 前往攻城（野戰→攻城）</button>`:`<h3 class="gold">🎉 第四章完成！</h3><div>二期第二至四章已通關，三期將開放第五至六章與結局。可回城鎮整備、招賢與存檔。</div>`}
  <div class="small" style="margin-top:6px">已領城池 ${S.owned.length}／42（未到關卡城市不顯示）｜點綠色城池移動，移動耗糧並可能遇敵。</div></div>`}
 function clickCity(name){if(name===S.pos){tab="city";render();return}const st=curStage();if(st&&name===st.city)travelTo(name,true);else if(S.owned.includes(name))travelTo(name,false);else msg("尚未開放。")}
-function travelTo(name,attack){const a=CITY[S.pos],b=CITY[name],dist=Math.hypot(a.x-b.x,a.y-b.y),cost=Math.max(20,Math.round(dist*4));
+function chooseDivergence(k){const st=curStage();if(!st||!st.choice)return;S.flags[st.choice.key]=k;saveAuto();closeModal();msg("抉擇："+st.choice[k].label);travelTo(st.city,true)}
+function travelTo(name,attack){const _st=curStage();if(attack&&_st&&_st.choice&&!S.flags[_st.choice.key]){const c=_st.choice;$("modalRoot").innerHTML=`<div class="modal"><div class="sheet"><h2 class="gold">⚖️ ${esc(c.title)}</h2><p style="line-height:1.7">${esc(_st.intro)}</p><button style="width:100%;margin:6px 0;text-align:left" onclick="chooseDivergence('a')"><b>${esc(c.a.label)}</b><br><span class="small">${esc(c.a.desc)}</span></button><button style="width:100%;margin:6px 0;text-align:left" onclick="chooseDivergence('b')"><b>${esc(c.b.label)}</b><br><span class="small">${esc(c.b.desc)}</span></button><button class="btn2" style="width:100%" onclick="closeModal()">稍後再決定</button></div></div>`;return}const a=CITY[S.pos],b=CITY[name],dist=Math.hypot(a.x-b.x,a.y-b.y),cost=Math.max(20,Math.round(dist*4));
  if(S.food<cost){msg(`糧食不足，需 ${cost}，請至市集購買。`);return}
  S.food-=cost;const trail=$("partyTrail");if(trail){trail.style.left=b.x+"%";trail.style.top=b.y+"%"}
  msg(`隊伍行軍前往${name}，耗糧 ${cost}。`);saveAuto();
@@ -129,14 +184,14 @@ function facility(k){
  if(k==="gov"){S.month++;if(S.month>12){S.month=1;S.year++}let tax=S.owned.length*260;if(S.lord==="wei")tax=Math.round(tax*1.25);S.gold+=tax;S.food=Math.max(0,S.food-S.party.length*60);msg(`進入${S.year}年${S.month}月，稅收 ${tax} 金。`)}
  else if(k==="inn"){if(S.gold<200)return msg("金錢不足。");S.gold-=200;S.party.forEach(u=>u.hp=maxHp(u.name,u.level));msg("全隊兵力完全回復。")}
  else if(k==="market"){if(S.gold<300)return msg("金錢不足。");S.gold-=300;S.food+=1000;msg("購入糧食 1000。")}
- else if(k==="train"){if(S.gold<300)return msg("金錢不足。");S.gold-=300;S.party.forEach(u=>gainExp(u,45));msg("演武場訓練完成，全隊獲得經驗。")}
+ else if(k==="train"){if(S.gold<300)return msg("金錢不足。");S.gold-=300;S.party.forEach(u=>gainExp(u,45+S.stage*8));msg("演武場訓練完成，全隊獲得經驗。")}
  else if(k==="forge"){if(S.weaponLv>=5)return msg("武器已強化至 +5。");const cost=500*(S.weaponLv+1);if(S.gold<cost)return msg(`需 ${cost} 金。`);S.gold-=cost;S.weaponLv++;msg(`鍛冶成功！全隊武器 +${S.weaponLv}，攻擊提升。`)}
  else if(k==="shop"){$("modalRoot").innerHTML=`<div class="modal"><div class="sheet"><h2 class="gold">寶物屋</h2><p>傷藥 ${S.items.heal} 個（戰鬥回復）<br>遁甲符 ${S.items.talisman} 個</p><button style="width:100%;margin:5px 0" onclick="buyItem('heal',250)">買傷藥 250金</button><button style="width:100%;margin:5px 0" onclick="buyItem('talisman',500)">買遁甲符 500金</button><button class="btn2" style="width:100%" onclick="closeModal()">離開</button></div></div>`;return}
  else if(k==="recruit"){const pool=RECRUIT[S.lord].filter(x=>x[1]<=S.stage&&!S.party.some(u=>u.name===x[0])).map(x=>x[0]);
   $("modalRoot").innerHTML=`<div class="modal"><div class="sheet"><h2 class="gold">招賢館</h2>${pool.length?pool.map(n=>{let cost=Math.round(600+GENS[n].chm*4);if(S.lord==="shu")cost=Math.round(cost*.7);return `<div class="unit" style="margin:8px 0">${portrait(n)}<div class="grow"><b>${n}</b> ${GENS[n].rarity}<div class="small">${GENS[n].bio}</div></div><button onclick="recruit('${n}',${cost})">${cost}金<br>登用</button></div>`}).join(""):"<p>目前沒有可招募的武將（未登場者不會出現）。</p>"}<button class="btn2" style="width:100%" onclick="closeModal()">離開</button></div></div>`;return}
  saveAuto();render()}
 function buyItem(k,c){if(S.gold<c)return msg("金錢不足。");S.gold-=c;S.items[k]++;msg("購買完成。");facility("shop");render()}
-function recruit(n,c){if(S.gold<c)return msg("金錢不足。");S.gold-=c;const u=newUnit(n,Math.max(3,S.stage+3));S.party.push(u);if(S.formation.length<5)S.formation.push(n);if(!S.seen.includes(n))S.seen.push(n);closeModal();msg(`${n}加入隊伍！`);saveAuto();render()}
+function recruit(n,c){if(S.gold<c)return msg("金錢不足。");S.gold-=c;const u=newUnit(n,Math.max(3,Math.round(S.stage*1.15)+3));S.party.push(u);if(S.formation.length<5)S.formation.push(n);if(!S.seen.includes(n))S.seen.push(n);closeModal();msg(`${n}加入隊伍！`);saveAuto();render()}
 function gainExp(u,n){u.exp+=n;while(u.level<99&&u.exp>=u.level*100){u.exp-=u.level*100;u.level++;u.hp=maxHp(u.name,u.level)}}
 function renderGens(){$("main").innerHTML=`<div class="card"><h2 class="gold">武將（${S.party.length}人）</h2><div class="small">全名冊200位依劇情登場，未登場者不顯示。</div>${S.party.map(u=>unitRow(u)+`<div class="small" style="margin:-3px 0 8px 60px">${esc(GENS[u.name].bio)}</div>`).join("")}</div>`}
 function renderForm(){const adv=S.party.filter(u=>!S.formation.includes(u.name)&&stat(u,"wis")>=70);
@@ -145,13 +200,13 @@ function renderForm(){const adv=S.party.filter(u=>!S.formation.includes(u.name)&
  <div class="small">魚鱗攻+10%／鶴翼智策+15%／方圓防+12%</div><h3>軍師（智略≥70、編成外）</h3>
  ${adv.length?adv.map(u=>`<button class="${S.advisor===u.name?"":"btn2"}" style="margin:3px" onclick="S.advisor='${u.name}';saveAuto();render()">${u.name} 智${stat(u,"wis")}</button>`).join(""):"<div class='small'>目前無符合者（招募智將後可任軍師）</div>"}</div>`}
 function toggleForm(n){if(S.formation.includes(n)){if(S.formation.length<=1)return msg("至少保留1人出戰。");S.formation=S.formation.filter(x=>x!==n)}else{if(S.formation.length>=5)return msg("出戰最多5人。");S.formation.push(n);if(S.advisor===n)S.advisor=null}saveAuto();render()}
-function renderSave(){$("main").innerHTML=`<div class="card"><h2 class="gold">存檔</h2>${[1,2,3].map(i=>{const d=loadKey("sangokux_slot"+i);return `<div class="row" style="margin:8px 0"><div class="grow">欄位${i}<div class="small">${d?LORDS[d.lord].name+"・"+d.pos+"・第"+(Math.min(d.stage,5)+1)+"關":"空"}</div></div><button onclick="saveSlot(${i})">存檔</button><button class="btn2" ${d?"":"disabled"} onclick="loadSlot(${i})">讀取</button></div>`}).join("")}
+function renderSave(){$("main").innerHTML=`<div class="card"><h2 class="gold">存檔</h2>${[1,2,3].map(i=>{const d=loadKey("sangokux_slot"+i);return `<div class="row" style="margin:8px 0"><div class="grow">欄位${i}<div class="small">${d?LORDS[d.lord].name+"・"+d.pos+"・"+stageLabel(d.stage):"空"}</div></div><button onclick="saveSlot(${i})">存檔</button><button class="btn2" ${d?"":"disabled"} onclick="loadSlot(${i})">讀取</button></div>`}).join("")}
  <button class="danger" style="width:100%" onclick="if(confirm('回到標題？未存檔進度以自動存檔為準')){S=null;render()}">回標題</button></div>`}
 function saveSlot(i){if(loadKey("sangokux_slot"+i)&&!confirm("覆寫欄位"+i+"？"))return;localStorage.setItem("sangokux_slot"+i,JSON.stringify(S));msg("已存入欄位"+i+"。");render()}
 function loadSlot(i){const d=loadKey("sangokux_slot"+i);if(d){S=d;tab="map";msg("讀取完成。");render()}}
 function continueAuto(){const d=loadKey("sangokux_auto");if(d){S=d;tab="map";render()}}
 function startBattle(siege,foeNames,foeLv){const st=curStage();
- const names=foeNames||st.foes, lv=foeLv||st.lv;
+ const _v=foeNames?null:stageVariant(st);const names=foeNames||(_v?_v.foes:st.foes), lv=foeLv||(_v?_v.lv:st.lv);
  battle={siege,phase:siege?"野戰":"野外遭遇",turn:1,log:[],foes:names.map(n=>{const u=newUnit(n,lv);u.hp=Math.round(maxHp(n,lv)*0.82);return u}),done:false};
  names.forEach(n=>{if(!S.seen.includes(n))S.seen.push(n)});
  blog(siege?`⚔️ ${st.city}攻城戰・第一階段「野戰」開始！`:"⚔️ 野外遭遇戰開始！");drawBattle();setMusicMode("battle")}
@@ -185,18 +240,21 @@ function battleAct(kind){const b=battle;if(!b||b.done)return;const mine=alive(pa
   if(!alive(partyUnits()).length)setTimeout(()=>endBattle(false),650)},700)}
 function animateHit(){document.querySelectorAll(".fighter").forEach((e,i)=>{if(i%2)e.classList.add("hit")})}
 function nextPhaseOrWin(){const b=battle,st=curStage();
- if(b.siege&&b.phase==="野戰"){b.phase="攻城";b.turn=1;b.foes=st.foes.map(n=>{const u=newUnit(n,st.lv+1);u.hp=Math.round(maxHp(n,st.lv+1)*0.9);return u});blog(`🏯 野戰勝利！第二階段「攻城」——守軍有城防掩護。`);drawBattle();return}
+ if(b.siege&&b.phase==="野戰"){b.phase="攻城";b.turn=1;const _v=stageVariant(st),_foes=_v?_v.foes:st.foes,_lv=(_v?_v.lv:st.lv)+1;b.foes=_foes.map(n=>{const u=newUnit(n,_lv);u.hp=Math.round(maxHp(n,_lv)*0.9);return u});blog(`🏯 野戰勝利！第二階段「攻城」——守軍有城防掩護。`);drawBattle();return}
  endBattle(true)}
 function endBattle(win){const b=battle,st=curStage();$("battle").style.display="none";battle=null;setMusicMode("game");
  if(!win){S.party.forEach(u=>u.hp=Math.max(80,Math.round(maxHp(u.name,u.level)*.35)));S.pos=S.owned[0];msg("敗北……退回"+S.pos+"整軍，驛站可回復後再戰。");tab="city";saveAuto();render();return}
- const exp=b.siege?130:70,gold=b.siege?700+S.stage*120:260,food=b.siege?500:120;
+ const exp=b.siege?160+S.stage*30:70+S.stage*6,gold=b.siege?700+S.stage*90:260+S.stage*20,food=b.siege?500:120;
  partyUnits().forEach(u=>gainExp(u,exp));S.gold+=gold;S.food+=food;
  let extra="";
  if(b.siege&&st){if(!S.owned.includes(st.city))S.owned.push(st.city);S.pos=st.city;S.stage++;
-  if(st.join&&!S.party.some(u=>u.name===st.join)){S.party.push(newUnit(st.join,6));if(S.formation.length<5)S.formation.push(st.join);extra=` ${st.join}加入隊伍！`}
-  const captive=st.foes.find(n=>!S.party.some(u=>u.name===n)&&!["董卓","呂布","袁術","張角","劉表"].includes(n));
+  if(st.join&&!S.party.some(u=>u.name===st.join)){S.party.push(newUnit(st.join,Math.max(6,st.lv-4)));if(S.formation.length<5)S.formation.push(st.join);extra=` ${st.join}加入隊伍！`}
+  let choiceEnd="";const _v=stageVariant(st);if(_v){if(_v.gold)S.gold+=_v.gold;if(_v.remove&&S.party.some(u=>u.name===_v.remove)){S.party=S.party.filter(u=>u.name!==_v.remove);S.formation=S.formation.filter(n=>n!==_v.remove);if(!S.formation.length&&S.party.length)S.formation=[S.party[0].name];if(S.advisor===_v.remove)S.advisor=null}choiceEnd=_v.end||""}
+  const captive=(_v?_v.foes:st.foes).find(n=>!S.party.some(u=>u.name===n)&&!["董卓","呂布","袁術","張角","劉表","劉璋","劉備","曹操","孫權","諸葛亮","周瑜","關羽","張飛","趙雲","馬超","陸遜","呂蒙","黃祖","袁紹"].includes(n));
   msg(`🎉 攻下${st.city}！經驗+${exp} 金+${gold} 糧+${food}。${extra}`);tab="map";saveAuto();render();
-  if(S.stage>=6)story("第一章完成",`${LORDS[S.lord].name}線第一章通關！二期將開放第二至四章與命運分歧。`);
+  if(choiceEnd)story("分歧結果",choiceEnd);
+  else if(S.stage>=TOTAL_STAGES)story("第四章完成",`${LORDS[S.lord].name}線第二至四章通關！三期將開放第五至六章、結局與隱藏關。`);
+  else if(S.stage%6===0)story(`第${chapOf(S.stage-1)}章完成`,`${LORDS[S.lord].name}線第${chapOf(S.stage-1)}章通關！下一章「${STAGES[S.lord][S.stage].t}」——${STAGES[S.lord][S.stage].intro}`);
   else if(captive&&Math.random()<(S.lord==="wei"?.75:.5))setTimeout(()=>{if(confirm(`俘虜${captive}願意歸順，登用嗎？`)){S.party.push(newUnit(captive,Math.max(4,st.lv-2)));if(S.formation.length<5)S.formation.push(captive);msg(captive+"歸順加入！");saveAuto();render()}},300);
  }else{msg(`野外勝利！經驗+${exp} 金+${gold} 糧+${food}。`);tab="city";saveAuto();render()}}
 /* 原創合成音樂三軌：標題/遊戲/戰鬥 */
