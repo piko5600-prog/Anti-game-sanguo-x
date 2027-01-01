@@ -109,7 +109,7 @@ select{font:inherit;padding:8px;border-radius:8px;width:100%}h1,h2,h3{margin:.2e
 @media(orientation:landscape) and (max-height:520px){.namePlate br{display:none}.namePlate .st{display:none}.namePlate{padding:3px 1px}.sprite{width:32px!important;height:34px!important}.fighter img{height:34px!important}.brows{height:calc(100% - 40px)!important}#app{max-width:820px}#battle{max-width:820px;flex-direction:row;flex-wrap:wrap}.bfTitle{width:100%;font-size:17px;padding:5px 12px 2px}#field{flex:1 1 58%;min-height:0;margin:0 4px 6px 8px}#bcmd{flex:1 1 34%;grid-template-columns:64px 1fr;align-content:start;border-top:0}#blog{width:100%;height:34px}.actorBox img{width:48px;height:48px}.brow{grid-template-columns:62px 44px 1fr 44px 62px}.sprite{width:40px;height:44px}.fighter img{height:44px}.namePlate{font-size:10px;line-height:1.15}.bfInfo{padding:3px 6px;font-size:11px}.rbtn.big{font-size:14px;padding:6px 5px}.retroMenu{max-height:52dvh}}
 @media(max-width:380px){.lord img{width:72px;height:72px}.brow{grid-template-columns:62px 58px 1fr 58px 62px}.sprite{width:58px;height:66px}.fighter img{height:66px}.rbtn{font-size:13px;padding:8px 5px}button{padding:8px 6px}}
 </style></head><body><div id="app">
-<header><div class="row"><div class="grow"><b class="gold" style="font-size:19px">三國吞食天地X</b> <span class="small" id="ver">v22 一般裝備AI繪製</span><div class="small" id="status">選一位主公，展開天下之路</div></div><button class="btn2" id="musicBtn" onclick="toggleMusic()">🎵</button></div></header>
+<header><div class="row"><div class="grow"><b class="gold" style="font-size:19px">三國吞食天地X</b> <span class="small" id="ver">v23 城下町八棟建築</span><div class="small" id="status">選一位主公，展開天下之路</div></div><button class="btn2" id="musicBtn" onclick="toggleMusic()">🎵</button></div></header>
 <nav id="tabs" style="display:none"></nav><main id="main"></main><div id="msg">桃園、陳留、江東——天下將由誰而定？</div></div>
 <div id="battle"></div><div id="modalRoot"></div>
 <script src="data.js"></script>
@@ -339,7 +339,7 @@ function rollEquipDrop(rate,exRate){ensureEquip(S);if(Math.random()>=rate)return
  const def=randomGeneralDef();addEquip(def.id);
  return `，🎁 掉落裝備「${def.name}」（${GRADES[def.grade].n}・${SLOT_NAME[def.slot]}・背包穿戴）`}
 
-/* ===== v22 一般裝備AI繪製圖樣（equip.js背景載入，30件照演義形制）；v20 SVG為載入前備援 ===== */
+/* ===== v21 專屬裝備AI繪製圖樣（equip.js背景載入，30件照演義形制）；v20 SVG為載入前備援 ===== */
 /* ===== v22 一般裝備AI繪製圖樣（16件：武器/羽扇/防具/坐騎×白綠藍紫，equip.js背景載入，emoji為載入前備援） ===== */
 const EX_DESC={
 "劉備":"演義第一回：劉備使雙股劍——雌雄一對交叉雙劍，一金一銀",
@@ -658,10 +658,11 @@ function fieldArrive(){const f=S.field;clearSting();stopFieldWalk();S.pos=f.to;c
 function fieldReturn(useItem){const f=S.field;if(!f)return;clearSting();if(useItem){if(S.items.talisman<=0)return msg("沒有遁甲符了（寶物屋可買）。");S.items.talisman--}
  stopFieldWalk();S.pos=f.from;S.field=null;tab="map";msg(useItem?`遁甲符發動，回到${f.from}。`:`隊伍返回${f.from}。`);saveAuto();render()}
 /* ===== 城下町街道 ===== */
-const TOWN_BLDG=[["inn","🛏️","驛站",17,19],["gov","🏯","","50",16],["recruit","🍶","招賢館",82,19],["forge","🔨","鍛冶屋",17,43],["shop","💎","寶物屋",82,43],["train","🥋","道場",17,68],["market","🧺","市集・商人",82,68],["equipshop","⚔️","武器裝備屋",50,73]];
+/* v23 城下町重繪：八棟實體建築（武器裝備屋下方中央實體店面，兵器架/盾牌/鎧甲），標籤座標對位各棟，末兩值為走到門口的落點 */
+const TOWN_BLDG=[["inn","🛏️","驛站",17,20,17,31],["gov","🏯","",50,14,50,24],["recruit","🍶","招賢館",82,20,82,32],["forge","🔨","鍛冶屋",17,42,17,54],["shop","💎","寶物屋",82,42,82,55],["train","🥋","道場",17,66,17,80],["equipshop","⚔️","武器裝備屋",50,70,50,84],["market","🧺","市集・商人",82,66,82,80]];
 let townPos={x:50,y:93},townQuick=false,townTimer=null,townTrail=townSeedTrail(),townCityKey=null,townDir=0;
 function townSeedTrail(){return[9.6,19.7,29.8,39.9,50].map(x=>({x,y:93}))}
-const TOWN_BLOCK=[[6,8,32,27],[38,5,62,25],[68,8,94,27],[6,36,32,53],[68,36,94,53],[6,62,32,79],[68,62,94,79]];
+const TOWN_BLOCK=[[5,12,30,28],[36,4,65,20],[68,11,96,30],[5,34,30,51],[68,33,97,52],[43,44,57,57],[5,57,32,77],[35,61,65,81],[66,56,96,77]];
 function townPass(x,y){if(x<6||x>94||y<10||y>97)return false;return !TOWN_BLOCK.some(b=>x>b[0]&&x<b[2]&&y>b[1]&&y<b[3])}
 function townNearest(x,y){x=Math.max(6,Math.min(94,x));y=Math.max(10,Math.min(97,y));if(townPass(x,y))return[x,y];let best=null,bd=1e9;for(let yy=10;yy<=97;yy+=2)for(let xx=6;xx<=94;xx+=2){if(!townPass(xx,yy))continue;const d=(xx-x)**2+(yy-y)**2;if(d<bd){bd=d;best=[xx,yy]}}return best}
 function townPath(tx,ty){const t=townNearest(tx,ty);if(!t)return null;const snap=v=>Math.round(v/2)*2;let sx=snap(townPos.x),sy=snap(townPos.y);if(!townPass(sx,sy)){const n=townNearest(sx,sy);sx=n[0];sy=n[1]}const gx=snap(t[0]),gy=snap(t[1]);const key=(x,y)=>x+","+y,prev={},q=[[sx,sy]];prev[key(sx,sy)]=null;
@@ -686,7 +687,7 @@ function townGoTo(x,y,done){const path=townPath(x,y);stopTownWalk();if(!path||!p
   const[nx,ny]=path[i++];townDir=nx<townPos.x?-1:nx>townPos.x?1:0;townPos={x:nx,y:ny};townPushTrail();townPaintParty()},85)}
 function townTap(ev){if(ev.target.closest(".bldg,.townNpc"))return;const r=ev.currentTarget.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width*100,y=(ev.clientY-r.top)/r.height*100;const m=document.createElement("div");m.className="townMark";m.style.left=x+"%";m.style.top=y+"%";ev.currentTarget.appendChild(m);setTimeout(()=>m.remove(),750);townGoTo(x,y)}
 function townMove(dx,dy){if(dy>0&&townPos.y>=88){townExitWalk();return}townGoTo(townPos.x+dx*11,townPos.y+dy*10)}
-function townWalk(k,x,y){townGoTo(x,Math.min(94,y+13),()=>facility(k))}
+function townWalk(k,x,y){townGoTo(x,y,()=>facility(k))}
 function townExitWalk(){townGoTo(50,96,()=>{tab="map";msg("出城，回到地圖。");render()})}
 function townNPC(){const npc=S.party.find(u=>!S.formation.includes(u.name));const lines=[`${S.pos}最近${curStage()?"戰事將起，"+curStage().t+"在即":"天下太平"}，大人多保重。`,`聽說野外官道有關卡巡邏隊，平原山林多盜匪，也會撞上敵將；戰勝有機會得寶物與計策符，計策符道具屋買不到。`,`招賢館只出現已登場的武將，沒聽過的人不會在那裡。`,`道場最多放 3 位未隨隊武將修煉，只有修煉者得經驗；武器裝備屋賣一般與專屬裝備，升級只能到鍛冶屋；初期沒裝備，戰鬥掉落也能取得。`];story((npc?npc.name:"城下町居民")+"（城下町）",lines[S.stage%lines.length])}
 function recruitPool(){return RECRUIT[S.lord].filter(x=>{if(S.party.some(u=>u.name===x[0])||!GENS[x[0]])return false;if(S.stage>=TOTAL_STAGES)return true;const fa=firstAppear(S.lord,x[0]);const unlock=fa<99?Math.max(x[1],fa+1):x[1];return unlock<=S.stage}).map(x=>x[0])}
@@ -695,8 +696,8 @@ function renderCity(){if(townCityKey!==S.pos){townCityKey=S.pos;stopTownWalk();t
  const leader=S.party.find(u=>u.name===LORDS[S.lord].name)||S.party[0];
  $("main").innerHTML=`<div class="card" style="padding:8px"><div class="row"><b class="gold" style="font-size:19px">🏘️ ${S.pos}城下町</b><span class="tag" style="background:rgba(120,20,20,.45);text-shadow:0 1px 3px #000">${S.owned.includes(S.pos)?"我方城池":"城池"}</span><span class="grow"></span><b>💰 ${S.gold.toLocaleString()}</b></div>
  <div class="townScene" id="townScene" style="margin-top:7px;cursor:pointer" onclick="townTap(event)">${TOWNIMG?`<img src="${TOWNIMG}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`:""}
- ${TOWN_BLDG.map(b=>`<div class="bldg" style="left:${b[3]}%;top:${b[4]}%" onclick="townWalk('${b[0]}',${b[3]},${b[4]})"><span class="sign">${b[1]} ${b[0]==="gov"?S.pos:b[2]}</span></div>`).join("")}
- <div class="townNpc" style="left:63%;top:58%" onclick="event.stopPropagation();townGoTo(63,64,()=>townNPC())">${_npc?doll(_npc.name):"🧑"}<br><span class="tag">${_npc?_npc.name:"居民"}</span></div>
+ ${TOWN_BLDG.map(b=>`<div class="bldg" style="left:${b[3]}%;top:${b[4]}%" onclick="townWalk('${b[0]}',${b[5]},${b[6]})"><span class="sign">${b[1]} ${b[0]==="gov"?S.pos:b[2]}</span></div>`).join("")}
+ <div class="townNpc" style="left:62%;top:54%" onclick="event.stopPropagation();townGoTo(62,58,()=>townNPC())">${_npc?doll(_npc.name):"🧑"}<br><span class="tag">${_npc?_npc.name:"居民"}</span></div>
  ${walkOrder().map((n,i)=>{const p=townSample(i);return `<div class="townParty" style="left:${p.x}%;top:${p.y}%;z-index:${20+Math.round(p.y)+(i===0?1:0)}">${doll(n)}${i===0?`<br><span class="tag" style="background:rgba(120,20,20,.45);text-shadow:0 1px 3px #000">${n}</span>`:""}</div>`}).join("")}
  <div class="bldg" style="left:74%;top:95%" onclick="event.stopPropagation();townExitWalk()"><span class="sign" style="background:rgba(0,0,0,.28)">🚪 出城</span></div></div>
  <div class="dpad" style="grid-template-columns:repeat(3,72px)"><span></span><button class="btn2" style="font-size:20px;padding:12px" onclick="townMove(0,-1)">▲</button><span></span><button class="btn2" style="font-size:20px;padding:12px" onclick="townMove(-1,0)">◀</button><button class="btn2" style="font-size:20px;padding:12px" onclick="townMove(0,1)">▼</button><button class="btn2" style="font-size:20px;padding:12px" onclick="townMove(1,0)">▶</button></div>
