@@ -109,7 +109,7 @@ select{font:inherit;padding:8px;border-radius:8px;width:100%}h1,h2,h3{margin:.2e
 @media(orientation:landscape) and (max-height:520px){.namePlate br{display:none}.namePlate .st{display:none}.namePlate{padding:3px 1px}.sprite{width:32px!important;height:34px!important}.fighter img{height:34px!important}.brows{height:calc(100% - 40px)!important}#app{max-width:820px}#battle{max-width:820px;flex-direction:row;flex-wrap:wrap}.bfTitle{width:100%;font-size:17px;padding:5px 12px 2px}#field{flex:1 1 58%;min-height:0;margin:0 4px 6px 8px}#bcmd{flex:1 1 34%;grid-template-columns:64px 1fr;align-content:start;border-top:0}#blog{width:100%;height:34px}.actorBox img{width:48px;height:48px}.brow{grid-template-columns:62px 44px 1fr 44px 62px}.sprite{width:40px;height:44px}.fighter img{height:44px}.namePlate{font-size:10px;line-height:1.15}.bfInfo{padding:3px 6px;font-size:11px}.rbtn.big{font-size:14px;padding:6px 5px}.retroMenu{max-height:52dvh}}
 @media(max-width:380px){.lord img{width:72px;height:72px}.brow{grid-template-columns:62px 58px 1fr 58px 62px}.sprite{width:58px;height:66px}.fighter img{height:66px}.rbtn{font-size:13px;padding:8px 5px}button{padding:8px 6px}}
 </style></head><body><div id="app">
-<header><div class="row"><div class="grow"><b class="gold" style="font-size:19px">三國吞食天地X</b> <span class="small" id="ver">v25 專屬裝備5,000金・野外掉金加倍</span><div class="small" id="status">選一位主公，展開天下之路</div></div><button class="btn2" id="musicBtn" onclick="toggleMusic()">🎵</button></div></header>
+<header><div class="row"><div class="grow"><b class="gold" style="font-size:19px">三國吞食天地X</b> <span class="small" id="ver">v26 市集糧食買賣自訂數量</span><div class="small" id="status">選一位主公，展開天下之路</div></div><button class="btn2" id="musicBtn" onclick="toggleMusic()">🎵</button></div></header>
 <nav id="tabs" style="display:none"></nav><main id="main"></main><div id="msg">桃園、陳留、江東——天下將由誰而定？</div></div>
 <div id="battle"></div><div id="modalRoot"></div>
 <script src="data.js"></script>
@@ -711,14 +711,14 @@ function renderCity(){if(townCityKey!==S.pos){townCityKey=S.pos;stopTownWalk();t
  <button class="fac" onclick="facility('equipshop')"><b>⚔️ 武器裝備屋</b><span class="small">一般＋專屬裝備販售</span></button>
  <button class="fac" onclick="facility('shop')"><b>💎 寶物屋</b><span class="small">傷藥・軍酒・焙烙玉（計策符不販售）</span></button>
  <button class="fac" onclick="facility('train')"><b>🥋 道場</b><span class="small">修煉 ${(S.dojo||[]).length}/3 位・只限修煉者得經驗</span></button>
- <button class="fac" onclick="facility('market')"><b>🧺 市集・商人</b><span class="small">購糧 1000／300金</span></button>
+ <button class="fac" onclick="facility('market')"><b>🧺 市集・商人</b><span class="small">糧食買賣・自訂數量</span></button>
  <button class="fac" onclick="tab='map';render()"><b>🚪 出城</b><span class="small">回到地圖</span></button></div>`:""}
  <div class="card"><h3>隊伍</h3>${S.party.map(u=>unitRow(u)).join("")}</div>`}
 function unitRow(u){const g=GENS[u.name],mx=maxHpU(u);const eqTxt=EQUIP_SLOTS.map(([slot])=>{const def=equippedDef(u.name,slot);return def?esc(def.name):"—"}).join("／");return `<div class="unit" style="margin:7px 0">${portrait(u.name)}<div class="grow"><b>${u.name}</b> <span class="tag">${g.faction} ${g.rarity}</span>${(S.dojo||[]).includes(u.name)?' <span class="tag" style="background:#854d0e">🥋修煉中</span>':""} Lv${u.level} <span class="small">${g.trait}</span><div class="bar"><i style="width:${Math.max(0,u.hp/mx*100)}%"></i></div><span class="small">兵力 ${Math.max(0,Math.round(u.hp))}/${mx}｜統${stat(u,"lead")} 武${stat(u,"war")} 智${stat(u,"wis")} 政${stat(u,"pol")} 魅${stat(u,"chm")} 忠${u.loyalty}<br>⚔️ ${eqTxt}</span></div><button class="btn2" style="flex:none;padding:7px 9px" onclick="openEquip('${esc(u.name)}')">裝備</button></div>`}
 function facility(k){
  if(k==="gov"){if(S.lastGovStage===S.stage)return msg("本關已推進月份並收稅，推進劇情後再來。");S.lastGovStage=S.stage;S.month++;if(S.month>12){S.month=1;S.year++}let tax=0;if(S.lastTaxStage!==S.stage){tax=S.owned.length*260;if(S.lord==="wei")tax=Math.round(tax*1.25);S.lastTaxStage=S.stage}S.gold+=tax;S.food=Math.max(0,S.food-S.party.length*60);msg(`進入${S.year}年${S.month}月，${tax?`稅收 ${tax} 金`:"本關稅收已收，推進劇情後再收"}。`)}
  else if(k==="inn"){if(S.party.every(u=>u.hp>=maxHpU(u)))return msg("全隊兵力已滿，不需住宿。");const emergency=!S.party.some(u=>u.hp>0);if(!emergency&&S.gold<200)return msg("金錢不足。");if(!emergency)S.gold-=200;S.party.forEach(u=>u.hp=emergency?Math.round(maxHpU(u)*.5):maxHpU(u));msg(emergency?"驛站緊急救治，全隊回復一半兵力。":"全隊兵力完全回復。")}
- else if(k==="market"){if(S.gold<300)return msg("金錢不足。");S.gold-=300;S.food+=1000;msg("購入糧食 1000。")}
+ else if(k==="market"){openMarket();return}
  else if(k==="train"){openDojo();return}
  else if(k==="forge"){openForge();return}
  else if(k==="equipshop"){openEquipShop();return}
@@ -727,6 +727,25 @@ function facility(k){
   $("modalRoot").innerHTML=`<div class="modal"><div class="sheet"><h2 class="gold">招賢館</h2>${pool.length?pool.map(n=>{let cost=Math.round(600+GENS[n].chm*4);if(S.lord==="shu")cost=Math.round(cost*.7);return `<div class="unit" style="margin:8px 0">${portrait(n)}<div class="grow"><b>${n}</b> ${GENS[n].rarity}<div class="small">${GENS[n].bio}</div></div><button onclick="recruit('${n}',${cost})">${cost}金<br>登用</button></div>`}).join(""):"<p>目前沒有可招募的武將（未登場者不會出現）。</p>"}<button class="btn2" style="width:100%" onclick="closeModal()">離開</button></div></div>`;return}
  saveAuto();render()}
 function buyItem(k,c){if(S.gold<c)return msg("金錢不足。");S.gold-=c;S.items[k]++;msg("購買完成。");facility("shop");render()}
+/* 市集糧食買賣：玩家自訂數量，商人不主動交易。買入每100糧30金、賣出每100糧20金（防套利） */
+const FOOD_BUY=30,FOOD_SELL=20; /* 每100糧金價 */
+function marketQty(){const el=$("foodQty");let q=el?Math.floor(Number(el.value)):0;if(!isFinite(q)||q<0)q=0;return q}
+function marketCalc(){const q=marketQty(),buy=Math.ceil(q/100*FOOD_BUY),sell=Math.floor(q/100*FOOD_SELL);const el=$("foodCalc");if(el)el.innerHTML=q?`買入 ${q.toLocaleString()} 糧需 <b class="gold">${buy.toLocaleString()} 金</b>｜賣出 ${q.toLocaleString()} 糧得 <b class="gold">${sell.toLocaleString()} 金</b>`:"輸入數量後顯示買賣金額。"}
+function setFoodQty(q){const el=$("foodQty");if(el){el.value=q;marketCalc()}}
+function openMarket(){$("modalRoot").innerHTML=`<div class="modal"><div class="sheet"><h2 class="gold">🧺 市集・商人</h2>
+ <p>持有：💰 <b>${S.gold.toLocaleString()} 金</b>｜🌾 <b>${S.food.toLocaleString()} 糧</b></p>
+ <p class="small">商人不主動買賣，由你決定數量。買入：每 100 糧 ${FOOD_BUY} 金；賣出：每 100 糧 ${FOOD_SELL} 金。</p>
+ <label class="small">交易糧食數量</label>
+ <input id="foodQty" type="number" inputmode="numeric" min="0" step="100" value="1000" style="width:100%;box-sizing:border-box;padding:12px;font-size:20px;text-align:center;margin:6px 0" oninput="marketCalc()">
+ <div class="grid3" style="margin:6px 0">${[100,500,1000,3000,5000,10000].map(q=>`<button class="btn2" onclick="setFoodQty(${q})">${q.toLocaleString()}</button>`).join("")}</div>
+ <div class="grid2" style="margin:6px 0"><button class="btn2" onclick="setFoodQty(Math.floor(S.gold/${FOOD_BUY})*100)">金錢全買</button><button class="btn2" onclick="setFoodQty(S.food)">糧食全賣</button></div>
+ <p id="foodCalc" class="small" style="min-height:20px"></p>
+ <div class="grid2"><button onclick="tradeFood('buy')">🌾 買入糧食</button><button onclick="tradeFood('sell')">💰 賣出糧食</button></div>
+ <button class="btn2" style="width:100%;margin-top:8px" onclick="closeModal()">離開</button></div></div>`;marketCalc()}
+function tradeFood(dir){const q=marketQty();if(!q)return msg("請先輸入要交易的糧食數量。");
+ if(dir==="buy"){const cost=Math.ceil(q/100*FOOD_BUY);if(S.gold<cost)return msg(`金錢不足，買入 ${q.toLocaleString()} 糧需 ${cost.toLocaleString()} 金。`);S.gold-=cost;S.food+=q;msg(`向商人買入糧食 ${q.toLocaleString()}，花費 ${cost.toLocaleString()} 金。`)}
+ else{const gain=Math.floor(q/100*FOOD_SELL);if(S.food<q)return msg(`糧食不足，目前只有 ${S.food.toLocaleString()} 糧。`);if(!gain)return msg("數量太少，賣出至少 100 糧才有收入。");S.food-=q;S.gold+=gain;msg(`向商人賣出糧食 ${q.toLocaleString()}，收入 ${gain.toLocaleString()} 金。`)}
+ saveAuto();openMarket();render()}
 function dojoList(){S.dojo=(S.dojo||[]).filter(n=>S.party.some(u=>u.name===n)&&!S.formation.includes(n)&&n!==S.advisor).slice(0,3);return S.dojo}
 function openDojo(){const dj=dojoList(),exp=45+S.stage*8;
  const bench=S.party.filter(u=>!S.formation.includes(u.name));
