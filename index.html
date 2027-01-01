@@ -109,7 +109,7 @@ select{font:inherit;padding:8px;border-radius:8px;width:100%}h1,h2,h3{margin:.2e
 @media(orientation:landscape) and (max-height:520px){.namePlate br{display:none}.namePlate .st{display:none}.namePlate{padding:3px 1px}.sprite{width:32px!important;height:34px!important}.fighter img{height:34px!important}.brows{height:calc(100% - 40px)!important}#app{max-width:820px}#battle{max-width:820px;flex-direction:row;flex-wrap:wrap}.bfTitle{width:100%;font-size:17px;padding:5px 12px 2px}#field{flex:1 1 58%;min-height:0;margin:0 4px 6px 8px}#bcmd{flex:1 1 34%;grid-template-columns:64px 1fr;align-content:start;border-top:0}#blog{width:100%;height:34px}.actorBox img{width:48px;height:48px}.brow{grid-template-columns:62px 44px 1fr 44px 62px}.sprite{width:40px;height:44px}.fighter img{height:44px}.namePlate{font-size:10px;line-height:1.15}.bfInfo{padding:3px 6px;font-size:11px}.rbtn.big{font-size:14px;padding:6px 5px}.retroMenu{max-height:52dvh}}
 @media(max-width:380px){.lord img{width:72px;height:72px}.brow{grid-template-columns:62px 58px 1fr 58px 62px}.sprite{width:58px;height:66px}.fighter img{height:66px}.rbtn{font-size:13px;padding:8px 5px}button{padding:8px 6px}}
 </style></head><body><div id="app">
-<header><div class="row"><div class="grow"><b class="gold" style="font-size:19px">三國吞食天地X</b> <span class="small" id="ver">v23 城下町八棟建築</span><div class="small" id="status">選一位主公，展開天下之路</div></div><button class="btn2" id="musicBtn" onclick="toggleMusic()">🎵</button></div></header>
+<header><div class="row"><div class="grow"><b class="gold" style="font-size:19px">三國吞食天地X</b> <span class="small" id="ver">v24 專屬裝備降價・野外掉金加倍</span><div class="small" id="status">選一位主公，展開天下之路</div></div><button class="btn2" id="musicBtn" onclick="toggleMusic()">🎵</button></div></header>
 <nav id="tabs" style="display:none"></nav><main id="main"></main><div id="msg">桃園、陳留、江東——天下將由誰而定？</div></div>
 <div id="battle"></div><div id="modalRoot"></div>
 <script src="data.js"></script>
@@ -299,7 +299,7 @@ const FX_TEXT={crit:n=>n==="關羽"?"普攻 15% 觸發「武聖斬」追加 50% 
 Object.entries(EXCLUSIVE).forEach(([owner,[nm,slot,main,fx]])=>{
  const stats=slot==="weapon"?{[main]:8,lead:3}:slot==="armor"?{lead:8,chm:3,hp:450}:{[main]:6,lead:main==="lead"?2:4,hp:200,morale:6};
  if(main==="lead"&&slot==="weapon")stats.lead=8;
- EQUIP_DEFS["ex_"+owner]={id:"ex_"+owner,name:nm,slot,grade:4,owner,fx,fxText:FX_TEXT[fx](owner),stats,price:12000}});
+ EQUIP_DEFS["ex_"+owner]={id:"ex_"+owner,name:nm,slot,grade:4,owner,fx,fxText:FX_TEXT[fx](owner),stats,price:3000}});
 function ensureEquip(d){
  if(!d.equipItems||typeof d.equipItems!=="object"||Array.isArray(d.equipItems))d.equipItems={};
  Object.keys(d.equipItems).forEach(id=>{const it=d.equipItems[id];if(!it||!EQUIP_DEFS[it.def])delete d.equipItems[id];else it.lv=Math.max(0,Math.min(5,Math.round(+it.lv)||0))});
@@ -456,11 +456,11 @@ function openEquipShop(){const stock=shopStockEnsure();
   return `<div class="equipRow"><div class="equipIcon" style="border-color:${GRADES[def.grade].c}">${equipIconHtml(def)}</div>
   <div class="grow"><b>${esc(def.name)}</b> ${equipTag(def)}<div class="small">${SLOT_NAME[def.slot]}｜${statsText(def,0)}｜任何武將可穿戴</div></div>
   <button ${S.gold<def.price?"disabled":""} onclick="buyEquipGeneral(${i})">${def.price.toLocaleString()}金</button></div>`}).join(""):"<p class='small'>本月一般裝備已售完，推進月份後刷新。</p>"}
- <h3>武將專屬裝備（12,000金）</h3>
+ <h3>武將專屬裝備（3,000金）</h3>
  ${exList.length?exList.map(n=>{const def=EQUIP_DEFS["ex_"+n];
   return `<div class="equipRow"><div class="equipIcon" style="border-color:#facc15">${equipIconHtml(def)}</div>
   <div class="grow"><b>${esc(def.name)}</b> ${equipTag(def)}<div class="small">${SLOT_NAME[def.slot]}｜${statsText(def,0)}<br><span class="exDesc">形制：${esc(EX_DESC[n]||"")}</span><br>專屬效果：${esc(def.fxText)}（只有${esc(n)}能穿）</div></div>
-  <button ${S.gold<12000?"disabled":""} onclick="buyEquipEx('${esc(n)}')">12,000金</button></div>`}).join(""):"<p class='small'>目前隊伍中主要角色的專屬裝備皆已取得（未登場者不上架）。</p>"}
+  <button ${S.gold<3000?"disabled":""} onclick="buyEquipEx('${esc(n)}')">3,000金</button></div>`}).join(""):"<p class='small'>目前隊伍中主要角色的專屬裝備皆已取得（未登場者不上架）。</p>"}
  <h3>出售／分解背包裝備</h3>
  ${sellable.length?sellable.map(id=>{const def=EQUIP_DEFS[S.equipItems[id].def],lv=S.equipItems[id].lv;
   const sell=Math.round(def.price*.3)+lv*100,stones=def.grade+1+lv;
@@ -470,7 +470,7 @@ function buyEquipGeneral(i){const stock=shopStockEnsure(),defId=stock.items[i],d
  if(S.gold<def.price)return msg("金錢不足。");S.gold-=def.price;stock.items.splice(i,1);addEquip(defId);
  msg(`購入「${def.name}」，已放入背包，到武將裝備畫面穿戴。`);saveAuto();openEquipShop();render()}
 function buyEquipEx(name){const def=EQUIP_DEFS["ex_"+name];if(!def||ownsExclusive(name))return;
- if(S.gold<12000)return msg("金錢不足。");S.gold-=12000;addEquip(def.id);
+ if(S.gold<3000)return msg("金錢不足。");S.gold-=3000;addEquip(def.id);
  msg(`購入專屬裝備「${def.name}」，已放入背包，只有${name}能穿戴。`);saveAuto();openEquipShop();render()}
 function sellEquip(id){ensureEquip(S);const it=S.equipItems[id];if(!it)return;const def=EQUIP_DEFS[it.def];if(def.owner)return;
  const gain=Math.round(def.price*.3)+it.lv*100;delete S.equipItems[id];S.equipBag=S.equipBag.filter(x=>x!==id);S.gold+=gain;
@@ -995,12 +995,12 @@ function nextPhaseOrWin(){const b=battle;if(!b||b.done)return;const st=curStage(
  endBattle(true)}
 function endBattle(win){const b=battle;if(!b)return;const st=curStage();$("battle").style.display="none";battle=null;playSting(win?"victory":"defeat");
  if(!win){S.party.forEach(u=>u.hp=Math.max(80,Math.round(maxHpU(u)*.35)));S.field=null;S.pos=S.owned[0];msg("敗北……退回"+S.pos+"整軍，驛站可回復後再戰。");tab="city";saveAuto();render();return}
- if(b.field||b.gate){const exp=Math.round((60+S.stage*8)*(1+(S.diff||0)*.5)),gold=Math.round(200+S.stage*25);partyUnits().forEach(u=>gainExp(u,exp));S.gold+=gold;
+ if(b.field||b.gate){const exp=Math.round((60+S.stage*8)*(1+(S.diff||0)*.5)),gold=Math.round((200+S.stage*25)*2);partyUnits().forEach(u=>gainExp(u,exp));S.gold+=gold;
   let drop="";const kind=b.encKind||(b.gate?"gate":"general");
   const stratRate=kind==="gate"?.35:kind==="patrol"?.25:kind==="bandit"?.18:.20;
   if(Math.random()<stratRate){S.items.scroll++;drop+="，獲得計策符×1📜"}
   if(Math.random()<.32){const tr=Math.random();
-   if(tr<.30){const g=250+S.stage*40;S.gold+=g;drop+=`，寶物「夜明珠」換得金+${g}`}
+   if(tr<.30){const g=(250+S.stage*40)*2;S.gold+=g;drop+=`，寶物「夜明珠」換得金+${g}`}
    else if(tr<.50){const fd=300+S.stage*30;S.food+=fd;drop+=`，繳獲糧車，糧+${fd}`}
    else if(tr<.68){S.items.heal++;drop+="，寶物拾獲傷藥×1"}
    else if(tr<.82){S.items.bomb++;drop+="，寶物拾獲焙烙玉×1"}
