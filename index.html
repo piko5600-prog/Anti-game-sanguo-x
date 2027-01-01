@@ -110,7 +110,7 @@ select{font:inherit;padding:8px;border-radius:8px;width:100%}h1,h2,h3{margin:.2e
 @media(orientation:landscape) and (max-height:520px){.namePlate br{display:none}.namePlate .st{display:none}.namePlate{padding:3px 1px}.sprite{width:32px!important;height:34px!important}.fighter img{height:34px!important}.brows{height:calc(100% - 40px)!important}#app{max-width:820px}#battle{max-width:820px;flex-direction:row;flex-wrap:wrap}.bfTitle{width:100%;font-size:17px;padding:5px 12px 2px}#field{flex:1 1 58%;min-height:0;margin:0 4px 6px 8px}#bcmd{flex:1 1 34%;grid-template-columns:64px 1fr;align-content:start;border-top:0}#blog{width:100%;height:34px}.actorBox img{width:48px;height:48px}.brow{grid-template-columns:62px 44px 1fr 44px 62px}.sprite{width:40px;height:44px}.fighter img{height:44px}.namePlate{font-size:10px;line-height:1.15}.bfInfo{padding:3px 6px;font-size:11px}.rbtn.big{font-size:14px;padding:6px 5px}.retroMenu{max-height:52dvh}}
 @media(max-width:380px){.lord img{width:72px;height:72px}.brow{grid-template-columns:62px 58px 1fr 58px 62px}.sprite{width:58px;height:66px}.fighter img{height:66px}.rbtn{font-size:13px;padding:8px 5px}button{padding:8px 6px}}
 </style></head><body><div id="app">
-<header><div class="row"><div class="grow"><b class="gold" style="font-size:19px">三國吞食天地X</b> <span class="small" id="ver">v29 策略每10級升階</span><div class="small" id="status">選一位主公，展開天下之路</div></div><button class="btn2" id="musicBtn" onclick="toggleMusic()">🎵</button></div></header>
+<header><div class="row"><div class="grow"><b class="gold" style="font-size:19px">三國吞食天地X</b> <span class="small" id="ver">v30 計略符</span><div class="small" id="status">選一位主公，展開天下之路</div></div><button class="btn2" id="musicBtn" onclick="toggleMusic()">🎵</button></div></header>
 <nav id="tabs" style="display:none"></nav><main id="main"></main><div id="msg">桃園、陳留、江東——天下將由誰而定？</div></div>
 <div id="battle"></div><div id="modalRoot"></div><div id="toast"></div>
 <script src="data.js"></script>
@@ -569,7 +569,7 @@ function loadKey(k){try{const d=JSON.parse(localStorage.getItem(k));if(!d||!LORD
  if(!["魚鱗","鶴翼","方圓"].includes(d.formationType))d.formationType="魚鱗";
  d.flags=d.flags&&typeof d.flags==="object"&&!Array.isArray(d.flags)?d.flags:{};
  Object.keys(d.flags).forEach(k=>{if(!["a","b",true].includes(d.flags[k]))delete d.flags[k]}); /* 損壞分歧旗標清除，抉擇重現 */
- d.items=Object.assign({heal:3,talisman:1,wine:2,bomb:1,scroll:1},d.items&&typeof d.items==="object"?d.items:{});Object.keys(d.items).forEach(x=>d.items[x]=num(d.items[x],0,999,0));
+ d.items=Object.assign({heal:3,talisman:1,wine:2,bomb:1,scroll:1,thunder:0,charm:0,rock:0},d.items&&typeof d.items==="object"?d.items:{});Object.keys(d.items).forEach(x=>d.items[x]=num(d.items[x],0,999,0));
  d.seen=Array.isArray(d.seen)?[...new Set(d.seen.filter(n=>GENS[n]))]:[];partyNames.forEach(n=>{if(!d.seen.includes(n))d.seen.push(n)});
  ensureEquip(d);d.party.forEach(u=>{const mx=maxHp(u.name,u.level)+(equipBonus(u.name,d).hp||0);u.hp=Math.max(0,Math.min(mx,u.hp))});
  /* 未登場零洩漏消毒：領城/位置/圖鑑不得含未來關卡內容（全劇完結後全開放） */
@@ -598,7 +598,7 @@ function loadKey(k){try{const d=JSON.parse(localStorage.getItem(k));if(!d||!LORD
   else if(d.stage<TOTAL_STAGES&&![LORDS[d.lord].start,...STAGES[d.lord].slice(0,d.stage+1).map(x=>x.city)].includes(f.to))d.field=null; /* 未登場城市行軍狀態清除 */
   else{f.x=num(f.x,0,17,8);f.y=num(f.y,0,15,15);f.segs=num(f.segs,1,3,1);f.seg=num(f.seg,0,f.segs-1,0);f.steps=num(f.steps,0,99999,0);f.seed=num(f.seed,1,99999999,1);f.attack=!!f.attack&&d.stage<TOTAL_STAGES&&STAGES[d.lord][d.stage].city===f.to;f.gateDone=!!f.gateDone;f.autoGoal=!!f.autoGoal;f.trail=Array.isArray(f.trail)?f.trail.filter(q=>Array.isArray(q)&&Number.isFinite(+q[0])&&Number.isFinite(+q[1])).map(q=>[num(q[0],0,17,8),num(q[1],0,15,15)]).slice(-12):[];if(!f.trail.length)f.trail=[[f.x,f.y]]}}
  return d}catch(e){return null}}
-function startLord(key,diff,ng){if(loadKey("sangokux_auto")&&!confirm("開始新遊戲會覆寫自動存檔，確定？（欄位存檔不受影響）"))return;const L=LORDS[key];S={lord:key,diff:diff||0,ngplus:ng||0,stage:0,gold:1800,food:2200,year:184,month:2,pos:L.start,owned:[L.start],party:[],formation:[],advisor:null,dojo:[],formationType:"魚鱗",items:{heal:3,talisman:1,wine:2,bomb:1,scroll:1},weaponLv:0,equipItems:{},equip:{},equipBag:[],forgeStone:0,equipSeq:0,shopStock:{key:"",items:[]},seen:[],flags:{},field:null,msg:""};S.party=L.party.map(n=>newUnit(n,1));S.formation=[...L.party];S.seen=[...L.party];saveAuto();tab="map";msg(`${L.name}於${L.start}起兵！${S.ngplus?"二周目・"+diffName(S.diff)+"・":""}第一章開始。`);render();story("第一章",STAGES[key][0].t+"——"+STAGES[key][0].intro)}
+function startLord(key,diff,ng){if(loadKey("sangokux_auto")&&!confirm("開始新遊戲會覆寫自動存檔，確定？（欄位存檔不受影響）"))return;const L=LORDS[key];S={lord:key,diff:diff||0,ngplus:ng||0,stage:0,gold:1800,food:2200,year:184,month:2,pos:L.start,owned:[L.start],party:[],formation:[],advisor:null,dojo:[],formationType:"魚鱗",items:{heal:3,talisman:1,wine:2,bomb:1,scroll:1,thunder:0,charm:0,rock:0},weaponLv:0,equipItems:{},equip:{},equipBag:[],forgeStone:0,equipSeq:0,shopStock:{key:"",items:[]},seen:[],flags:{},field:null,msg:""};S.party=L.party.map(n=>newUnit(n,1));S.formation=[...L.party];S.seen=[...L.party];saveAuto();tab="map";msg(`${L.name}於${L.start}起兵！${S.ngplus?"二周目・"+diffName(S.diff)+"・":""}第一章開始。`);render();story("第一章",STAGES[key][0].t+"——"+STAGES[key][0].intro)}
 let _toastTimer=null;
 let _stratUpQueue=[];
 function msg(t){if(_stratUpQueue.length){t+=" ✨"+_stratUpQueue.join("；")+"。";_stratUpQueue=[]}if(S)S.msg=t;$("msg").textContent=t;saveAuto();
@@ -690,8 +690,8 @@ function renderField(){const f=S.field;if(!f){tab="map";render();return}const ki
  const northLabel=(f.seg||0)<(f.segs||1)-1?"🧭 北上跨圖":"🏯 "+f.to;
  const southLabel=(f.seg||0)>0?"🧭 南下跨圖回上一圖":"🏯 "+(f.from===f.to?f.from+"近郊":f.from);
  $("main").innerHTML=`<div class="card" style="margin-top:0"><div class="row"><b class="gold grow" style="font-size:18px">🗺️ 野外行走${segLabel}・${stageLabel(S.stage)}（${f.from===f.to?f.from+"近郊 → "+f.to+"城門":f.from+" → "+f.to}${f.attack?"・攻城":""}）</b></div>
- <div class="row" style="margin-top:5px"><button class="btn2" onclick="fieldReturn(true)">🧿 遁甲符×${S.items.talisman}</button><span class="small" style="white-space:nowrap">📜計策符×${S.items.scroll}</span><span class="grow"></span><b>🌾 ${S.food.toLocaleString()}</b><span class="small" style="white-space:nowrap">步${f.steps}・耗糧2/步</span></div>
- <div class="small"><b>左右橫拉</b>移動放大地圖、點格尋路；頂部${(f.seg||0)<(f.segs||1)-1?"跨下一圖":"進城門"}${(f.seg||0)>0?"、底部跨回上一圖":""}。遭遇<b>盜匪／巡邏隊／敵將</b>，勝有機會得寶物與計策符。${GATE_CITIES.includes(f.to)&&f.attack&&!f.gateDone?"途中有關隘守軍！":""}</div></div>
+ <div class="row" style="margin-top:5px"><button class="btn2" onclick="fieldReturn(true)">🧿 遁甲符×${S.items.talisman}</button><span class="small" style="white-space:nowrap">📜計策符×${S.items.scroll} ⚡${S.items.thunder||0} 💗${S.items.charm||0} 🪨${S.items.rock||0}</span><span class="grow"></span><b>🌾 ${S.food.toLocaleString()}</b><span class="small" style="white-space:nowrap">步${f.steps}・耗糧2/步</span></div>
+ <div class="small"><b>左右橫拉</b>移動放大地圖、點格尋路；頂部${(f.seg||0)<(f.segs||1)-1?"跨下一圖":"進城門"}${(f.seg||0)>0?"、底部跨回上一圖":""}。遭遇<b>盜匪／巡邏隊／敵將</b>，勝有機會得寶物、計策符與野戰限定計略符（雷擊／魅惑／落石，商店不賣）。${GATE_CITIES.includes(f.to)&&f.attack&&!f.gateDone?"途中有關隘守軍！":""}</div></div>
  <div id="fieldScene" onpointerdown="fieldDragStart(event)" onpointermove="fieldDragMove(event)" onpointerup="fieldDragEnd(event)" onpointercancel="fieldDragEnd(event)"><div id="fieldWorld">${bg?`<img class="fbg" src="${bg}">`:""}${cells}
  <div class="bldg" style="left:${(FCX+.5)*100/FW}%;top:4%" onclick="fieldTap(${FCX},0)"><span class="sign">${northLabel}</span></div>
  <div class="bldg" style="left:${(FCX+.5)*100/FW}%;top:96%" onclick="fieldTap(${FCX},${FH-1})"><span class="sign" style="background:rgba(20,60,35,.30)">${southLabel}</span></div>${party}</div></div>
@@ -789,7 +789,7 @@ function townTap(ev){if(ev.target.closest(".bldg,.townNpc"))return;const r=ev.cu
 function townMove(dx,dy){if(dy>0&&townPos.y>=88){townExitWalk();return}townGoTo(townPos.x+dx*11,townPos.y+dy*10)}
 function townWalk(k,x,y){townGoTo(x,y,()=>{if($("modalRoot").innerHTML){msg("已抵達目的地（目前視窗關閉後，點建築即可辦理）。");return}facility(k)})}
 function townExitWalk(){townGoTo(50,96,()=>{if($("modalRoot").innerHTML){msg("已到南門（目前視窗關閉後再出城）。");return}tab="map";msg("出城，回到地圖。");render()})}
-function townNPC(){const npc=S.party.find(u=>!S.formation.includes(u.name));const lines=[`${S.pos}最近${curStage()?"戰事將起，"+curStage().t+"在即":"天下太平"}，大人多保重。`,`聽說野外官道有關卡巡邏隊，平原山林多盜匪，也會撞上敵將；戰勝有機會得寶物與計策符，計策符道具屋買不到。`,`招賢館的武將依劇情進度陸續開放，未到時機的人不會出現；已登場的敵將也有機會在那裡招募。`,`道場最多放 3 位未隨隊武將修煉，只有修煉者得經驗；武器裝備屋賣一般與專屬裝備，升級只能到鍛冶屋；一般裝備每次掉落數值不同、附1項技能，專屬附2項技能；初期沒裝備，戰鬥掉落也能取得。武將策略在 Lv10 升階為等級2，之後每10級再升一階，最高等級10，威力與持續回合跟著提升。`];story((npc?npc.name:"城下町居民")+"（城下町）",lines[S.stage%lines.length])}
+function townNPC(){const npc=S.party.find(u=>!S.formation.includes(u.name));const lines=[`${S.pos}最近${curStage()?"戰事將起，"+curStage().t+"在即":"天下太平"}，大人多保重。`,`聽說野外官道有關卡巡邏隊，平原山林多盜匪，也會撞上敵將；戰勝有機會得寶物與計策符；雷擊符、魅惑符、落石符只有野戰隨機掉落，商店不賣。`,`招賢館的武將依劇情進度陸續開放，未到時機的人不會出現；已登場的敵將也有機會在那裡招募。`,`道場最多放 3 位未隨隊武將修煉，只有修煉者得經驗；武器裝備屋賣一般與專屬裝備，升級只能到鍛冶屋；一般裝備每次掉落數值不同、附1項技能，專屬附2項技能；初期沒裝備，戰鬥掉落也能取得。武將策略在 Lv10 升階為等級2，之後每10級再升一階，最高等級10，威力與持續回合跟著提升。`];story((npc?npc.name:"城下町居民")+"（城下町）",lines[S.stage%lines.length])}
 function recruitPool(){return RECRUIT[S.lord].filter(x=>{if(S.party.some(u=>u.name===x[0])||!GENS[x[0]])return false;if(S.stage>=TOTAL_STAGES)return true;const fa=firstAppear(S.lord,x[0]);const unlock=fa<99?Math.max(x[1],fa+1):x[1];return unlock<=S.stage}).map(x=>x[0])}
 function renderCity(){if(townCityKey!==S.pos){townCityKey=S.pos;stopTownWalk();townPos={x:50,y:93};townTrail=townSeedTrail();townDir=0}const pool=recruitPool();
  const _npc=S.party.find(u=>!S.formation.includes(u.name));
@@ -809,7 +809,7 @@ function renderCity(){if(townCityKey!==S.pos){townCityKey=S.pos;stopTownWalk();t
  <button class="fac" onclick="facility('recruit')"><b>🍶 招賢館</b><span class="small">${pool.length?pool.join("、"):"目前無可招募者"}</span></button>
  <button class="fac" onclick="facility('forge')"><b>🔨 鍛冶屋</b><span class="small">裝備升級 +1～+5・鍛造石 ${S.forgeStone||0}</span></button>
  <button class="fac" onclick="facility('equipshop')"><b>⚔️ 武器裝備屋</b><span class="small">一般＋專屬裝備販售</span></button>
- <button class="fac" onclick="facility('shop')"><b>💎 寶物屋</b><span class="small">傷藥・軍酒・焙烙玉（計策符不販售）</span></button>
+ <button class="fac" onclick="facility('shop')"><b>💎 寶物屋</b><span class="small">傷藥・軍酒・焙烙玉（計策符／計略符不販售）</span></button>
  <button class="fac" onclick="facility('train')"><b>🥋 道場</b><span class="small">修煉 ${(S.dojo||[]).length}/3 位・只限修煉者得經驗</span></button>
  <button class="fac" onclick="facility('market')"><b>🧺 市集・商人</b><span class="small">糧食買賣・自訂數量</span></button>
  <button class="fac" onclick="tab='map';render()"><b>🚪 出城</b><span class="small">回到地圖</span></button></div>`:""}
@@ -822,7 +822,7 @@ function facility(k){
  else if(k==="train"){openDojo();return}
  else if(k==="forge"){openForge();return}
  else if(k==="equipshop"){openEquipShop();return}
- else if(k==="shop"){$("modalRoot").innerHTML=`<div class="modal"><div class="sheet"><h2 class="gold">寶物屋</h2><p>傷藥 ${S.items.heal}（全隊回復）・軍酒 ${S.items.wine}（士氣+30）・焙烙玉 ${S.items.bomb}（敵全體傷害）・遁甲符 ${S.items.talisman}</p><p class="small">📜 計策符 ${S.items.scroll}（敵全體弱化混亂）——道具屋不販售，野外戰勝盜匪／巡邏隊／敵將有機會獲得。</p><button style="width:100%;margin:5px 0" onclick="buyItem('heal',250)">買傷藥 250金</button><button style="width:100%;margin:5px 0" onclick="buyItem('wine',250)">買軍酒 250金</button><button style="width:100%;margin:5px 0" onclick="buyItem('bomb',400)">買焙烙玉 400金</button><button style="width:100%;margin:5px 0" onclick="buyItem('talisman',500)">買遁甲符 500金</button><button class="btn2" style="width:100%" onclick="closeModal()">離開</button></div></div>`;return}
+ else if(k==="shop"){$("modalRoot").innerHTML=`<div class="modal"><div class="sheet"><h2 class="gold">寶物屋</h2><p>傷藥 ${S.items.heal}（全隊回復）・軍酒 ${S.items.wine}（士氣+30）・焙烙玉 ${S.items.bomb}（敵全體傷害）・遁甲符 ${S.items.talisman}</p><p class="small">📜 計策符 ${S.items.scroll}（敵全體弱化混亂）——道具屋不販售，野外戰勝有機會獲得。<br>⚡ 雷擊符 ${S.items.thunder||0}（敵全體雷傷＋麻痺1回合）・💗 魅惑符 ${S.items.charm||0}（魅惑單一敵將2回合攻擊同伴）・🪨 落石符 ${S.items.rock||0}（敵全體落石＋弱化・重傷城防）——<b>只有野戰隨機掉落，商店不賣。</b></p><button style="width:100%;margin:5px 0" onclick="buyItem('heal',250)">買傷藥 250金</button><button style="width:100%;margin:5px 0" onclick="buyItem('wine',250)">買軍酒 250金</button><button style="width:100%;margin:5px 0" onclick="buyItem('bomb',400)">買焙烙玉 400金</button><button style="width:100%;margin:5px 0" onclick="buyItem('talisman',500)">買遁甲符 500金</button><button class="btn2" style="width:100%" onclick="closeModal()">離開</button></div></div>`;return}
  else if(k==="recruit"){const pool=recruitPool();pool.forEach(n=>{if(!S.seen.includes(n))S.seen.push(n)});saveAuto();
   $("modalRoot").innerHTML=`<div class="modal"><div class="sheet"><h2 class="gold">招賢館</h2>${pool.length?pool.map(n=>{let cost=Math.round(600+GENS[n].chm*4);if(S.lord==="shu")cost=Math.round(cost*.7);return `<div class="unit" style="margin:8px 0">${portrait(n)}<div class="grow"><b>${n}</b> ${GENS[n].rarity}<div class="small">${GENS[n].bio}</div></div><button onclick="recruit('${n}',${cost})">${cost}金<br>登用</button></div>`}).join(""):"<p>目前沒有可招募的武將（未登場者不會出現）。</p>"}<button class="btn2" style="width:100%" onclick="closeModal()">離開</button></div></div>`;return}
  saveAuto();render()}
@@ -917,7 +917,7 @@ function alive(a){return a.filter(u=>u.hp>0)}
 function partyUnits(){return S.formation.map(n=>S.party.find(u=>u.name===n)).filter(Boolean)}
 function curAlly(){if(!battle)return null;const mine=partyUnits();while(battle.allyIdx<mine.length&&mine[battle.allyIdx].hp<=0)battle.allyIdx++;return mine[battle.allyIdx]||null}
 function stOf(u){return battle.status[uidOf(u)]||{}}
-function stIcons(u){const t=stOf(u);return (t.burn?"🔥":"")+(t.confuse?"😵":"")+(t.taunt?"🗣️":"")+(t.weaken?"📉":"")+(battle.defending[uidOf(u)]?"🛡️":"")}
+function stIcons(u){const t=stOf(u);return (t.burn?"🔥":"")+(t.confuse?"😵":"")+(t.taunt?"🗣️":"")+(t.weaken?"📉":"")+(t.paralyzed?"⚡":"")+(t.charm?"💗":"")+(battle.defending[uidOf(u)]?"🛡️":"")}
 /* v29 策略升階：武將 Lv10 策略升階為等級2，後續每10級再升一階（Lv20等級3…Lv90等級10封頂，Lv99仍等級10）。
    每升一階：策略傷害+8%、成功率+1%（上限97%）；等級4/7/10 狀態持續回合 2→3→4→5。軍師計同規則。 */
 function stratRank(lv){return Math.min(10,Math.floor(Math.max(1,lv||1)/10)+1)}
@@ -956,6 +956,9 @@ function drawBattle(){const b=battle;if(!b)return;$("battle").style.display="fle
    ${rbtn(`🍶 軍酒(${S.items.wine}) 士氣+30`,"battleAct('wine')",!S.items.wine)}
    ${rbtn(`💣 焙烙玉(${S.items.bomb}) 敵全體傷害・傷城防`,"battleAct('bomb')",!S.items.bomb)}
    ${rbtn(`📜 計策符(${S.items.scroll}) 敵全體弱化混亂・傷城防`,"battleAct('scroll')",!S.items.scroll)}
+   ${rbtn(`⚡ 雷擊符(${S.items.thunder||0}) 敵全體雷傷・麻痺1回合`,"battleAct('thunder')",!S.items.thunder)}
+   ${rbtn(`💗 魅惑符(${S.items.charm||0}) 魅惑單一敵將2回合`,"battleAct('charm')",!S.items.charm)}
+   ${rbtn(`🪨 落石符(${S.items.rock||0}) 敵全體落石・弱化・重傷城防`,"battleAct('rock')",!S.items.rock)}
    ${rbtn("返回","battle.menu='main';drawBattle()",false,true)}</div></div>`;
  else if(b.menu==="status")menu=`<div class="retroMenu"><div class="subTitle">武將一覽（不耗回合・點頭像看資訊）</div>
    ${mine.map(u=>`<div class="statusRow">${portrait(u.name)}<div><b>${esc(u.name)}</b> Lv${u.level}・${esc(GENS[u.name].trait)}<br>統${stat(u,"lead")} 武${stat(u,"war")} 智${stat(u,"wis")}｜兵力 ${Math.max(0,Math.round(u.hp))}/${maxHpU(u)}｜經驗 ${u.exp}</div></div>`).join("")}
@@ -1014,9 +1017,9 @@ function stratCenter(el,field){const r=el.getBoundingClientRect(),fr=field.getBo
 function playStratFx(a,t,kind,success,txt,cb,isAdvisor){const b=battle;b.animating=true;drawBattle();
  const field=$("field");if(!field){b.animating=false;cb&&cb();return}
  const tier=stratRank(a.level);
- const icon={fire:"🔥",confuse:"😵",taunt:"💢"}[kind];
+ const icon={fire:"🔥",confuse:"😵",taunt:"💢",charm:"💗"}[kind];
  const ov=document.createElement("div");ov.className="stratOverlay";ov.title="點畫面跳過演出";
- ov.innerHTML=`<div class="stratBanner">${isAdvisor?"🧭 軍師計・":""}${icon} ${esc(stratName(kind,a.level))}</div>`
+ ov.innerHTML=`<div class="stratBanner">${isAdvisor?"🧭 軍師計・":""}${icon} ${esc(kind==="charm"?"魅惑符":stratName(kind,a.level))}</div>`
   +(isAdvisor?`<div class="advisorPop">${PORTRAITS[a.name]?`<img src="${PORTRAITS[a.name]}" alt="">`:""}🧭 軍師・${esc(a.name)}</div>`:"");
  field.appendChild(ov);
  const casterIdx=isAdvisor?Math.max(0,partyUnits().indexOf(curAlly())):partyUnits().indexOf(a);
@@ -1043,7 +1046,7 @@ function playStratFx(a,t,kind,success,txt,cb,isAdvisor){const b=battle;b.animati
    {duration:380,delay:220+i*90,fill:"forwards",easing:"ease-in"})}
  timers.push(setTimeout(()=>{if(done)return;
   const hit=document.createElement("div");hit.className="stratHit";
-  hit.textContent=success?(kind==="fire"?"🔥":kind==="confuse"?"⭐💫":"💢"):"🛡️";
+  hit.textContent=success?(kind==="fire"?"🔥":kind==="confuse"?"⭐💫":kind==="charm"?"💗💫":"💢"):"🛡️";
   hit.style.left=(success?to.x:from.x+(to.x-from.x)*.55)+"px";hit.style.top=to.y+"px";ov.appendChild(hit);
   if(success&&te){te.classList.add("stratShake");setFrame("R",targetIdx,7)}
   if(txt)floatTxt("R",targetIdx,txt,success?"":"crit")},620));
@@ -1051,8 +1054,9 @@ function playStratFx(a,t,kind,success,txt,cb,isAdvisor){const b=battle;b.animati
 function playAreaFx(a,kind,dmgMap,cb){const b=battle;b.animating=true;drawBattle();
  const field=$("field");if(!field){b.animating=false;cb&&cb();return}
  const ov=document.createElement("div");ov.className="stratOverlay";ov.title="點畫面跳過演出";
- ov.innerHTML=kind==="scroll"
-  ?`<div class="stratBanner">📜 計策符</div><div class="talismanCard">📜 計策符</div><div class="stratRing"></div>`
+ const _tal={scroll:["📜","計策符","😵"],thunder:["⚡","雷擊符","⚡"],rock:["🪨","落石符","🪨"]}[kind];
+ ov.innerHTML=_tal
+  ?`<div class="stratBanner">${_tal[0]} ${_tal[1]}</div><div class="talismanCard">${_tal[0]} ${_tal[1]}</div><div class="stratRing"></div>`
   :`<div class="stratBanner">✨ ${esc(GENS[a.name].trait)}</div><div class="stratRing" style="border-color:${LORDS[S.lord].color};box-shadow:0 0 24px ${LORDS[S.lord].color}"></div>`;
  field.appendChild(ov);
  const casterIdx=partyUnits().indexOf(a);setFrame("L",casterIdx,3);
@@ -1064,8 +1068,8 @@ function playAreaFx(a,kind,dmgMap,cb){const b=battle;b.animating=true;drawBattle
   alive(b.foes).forEach(f=>{const i=b.foes.indexOf(f),te=$(`f-R-${i}`);
    if(te)te.classList.add("stratShake");setFrame("R",i,7);
    if(dmgMap&&dmgMap[uidOf(f)])floatTxt("R",i,"-"+dmgMap[uidOf(f)]);
-   if(kind==="scroll"&&te){const c=stratCenter(te,field),hit=document.createElement("div");
-    hit.className="stratHit";hit.textContent="😵";hit.style.left=c.x+"px";hit.style.top=c.y+"px";ov.appendChild(hit)}})},560));
+   if(_tal&&te){const c=stratCenter(te,field),hit=document.createElement("div");
+    hit.className="stratHit";hit.textContent=_tal[2];hit.style.left=c.x+"px";hit.style.top=c.y+"px";ov.appendChild(hit)}})},560));
  timers.push(setTimeout(finish,930))}
 function hurtWall(d){const b=battle;if(b.phase!=="攻城"||b.wall<=0)return;const wd=Math.round(d*.25*(b.siegeMode==="assault"?1.6:1));b.wall-=wd;
  if(b.wall<=0&&!b.wallBroken){b.wallBroken=true;blog("🏯 城防已破！守軍失去掩護，但仍在抵抗——擊敗全部守將！")}}
@@ -1077,7 +1081,7 @@ function endTurnFx(){const b=battle;
   const heal=Math.min(maxHpU(u)-u.hp,Math.round(maxHpU(u)*(rt===2?.04:.02)));
   if(heal>0){u.hp+=heal;blog(`🌿 ${u.name}附加技能【回春】回復兵力 +${heal}`)}});
  alive(b.foes).forEach(f=>{const t=stOf(f);if(t.burn){const d=Math.round(maxHp(f.name,f.level)*.06);f.hp-=d;blog(`🔥 ${f.label||f.name}灼傷 -${d}${f.hp<=0?"，擊破！":""}`)}});
- Object.values(b.status).forEach(t=>{["burn","confuse","taunt","weaken"].forEach(k=>{if(t[k])t[k]--});if(!t.taunt){delete t.tauntBy;delete t.tauntName}});
+ Object.values(b.status).forEach(t=>{["burn","confuse","taunt","weaken","paralyzed","charm"].forEach(k=>{if(t[k])t[k]--});if(!t.taunt){delete t.tauntBy;delete t.tauntName}});
  if(b.siegeMode==="surround"&&b.phase==="攻城"&&b.wall>0){b.wall-=180;alive(b.foes).forEach(f=>f.hp-=60);blog("🏰 包圍持續，城防與守軍逐漸耗損。");
   if(b.wall<=0&&!b.wallBroken){b.wallBroken=true;blog("🏯 城防已破！守軍失去掩護。")}}
  b.morale=Math.max(0,Math.min(100,b.morale+2))}
@@ -1089,6 +1093,8 @@ function enemyPhase(){const b=battle;let i=0;const foes=b.foes;
    drawBattle();return}
   const f=foes[i],mine=partyUnits(),aliveIdx=mine.map((u,j)=>u.hp>0?j:-1).filter(j=>j>=0);
   i++;
+  if(stOf(f).paralyzed){blog(`⚡ ${f.label||f.name}麻痺中，無法行動！`);playAttack("R",foes.indexOf(f),"R",foes.indexOf(f),step,"麻痺");return}
+  if(stOf(f).charm){const others=alive(foes);const ct=others[Math.floor(Math.random()*others.length)];const cd=dmgCalc(f,ct,"atk");ct.hp-=cd;blog(`💗 ${f.label||f.name}被魅惑，轉而攻擊同伴 ${ct.label||ct.name}，造成 ${cd} 傷害${ct.hp<=0?"，擊破！":""}`);playAttack("R",foes.indexOf(f),"R",foes.indexOf(ct),step,"-"+cd);return}
   if(stOf(f).confuse&&Math.random()<.55){const d=Math.round(maxHp(f.name,f.level)*.05);f.hp-=d;blog(`😵 ${f.label||f.name}混亂中自相殘殺 -${d}`);playAttack("R",foes.indexOf(f),"R",foes.indexOf(f),step,"-"+d);return}
   let ti=aliveIdx[Math.floor(Math.random()*aliveIdx.length)];
   const taunter=stOf(f).tauntBy;if(taunter){const tj=mine.findIndex(u=>uidOf(u)===taunter&&u.hp>0);if(tj>=0)ti=tj}
@@ -1122,6 +1128,7 @@ function clickFoe(i){const b=battle;if(!b||b.settling||b.animating||!b.pending)r
  else if(kind==="duel"){const mine=stat(a,"war")+Math.random()*45+skillTier(a.name,"duel")*7,theirs=stat(t,"war")+Math.random()*45;
   if(mine>=theirs){const d=Math.round(dmgCalc(a,t,"atk")*1.7);t.hp-=d;hurtWall(d);b.morale=Math.min(100,b.morale+12);blog(`🤺 一騎討！${a.name}擊退 ${t.label||t.name} -${d}，士氣大振！`);playAttack("L",partyUnits().indexOf(a),"R",i,afterAlly,"-"+d,"crit")}
   else{const d=Math.round(dmgCalc(t,a,"atk")*.8);a.hp-=d;b.morale=Math.max(0,b.morale-8);blog(`🤺 一騎討！${a.name}不敵 ${t.label||t.name} -${d}`);playAttack("R",i,"L",partyUnits().indexOf(a),afterAlly,"-"+d)}}
+ else if(kind==="charm"){if(S.items.charm<=0)return;S.items.charm--;const cd=Math.round(120+a.level*6);t.hp-=cd;b.status[uidOf(t)]=b.status[uidOf(t)]||{};b.status[uidOf(t)].charm=2;blog(`💗 ${a.name}施放魅惑符，${t.label||t.name}被魅惑 -${cd}，2回合內轉而攻擊同伴！`);playStratFx(a,t,"charm",true,"-"+cd,afterAlly,false)}
  else if(kind.startsWith("adv")){const adv=S.party.find(u=>u.name===S.advisor);doStrat(adv,t,kind.slice(3),.65,afterAlly)}
  else doStrat(a,t,kind,1,afterAlly)}
 function battleAct(kind){const b=battle;if(!b||b.done||b.settling||b.animating||b.siegeChoice)return;const a=curAlly();if(!a)return;
@@ -1130,6 +1137,7 @@ function battleAct(kind){const b=battle;if(!b||b.done||b.settling||b.animating||
   else if(wasField&&S.field){tab="field";msg("撤退回野外，繞路再走。");saveAuto();render()}
   else{S.pos=from;S.field=null;tab="map";msg("撤退成功，退回"+from+"整軍。");saveAuto();render()}return}
  if(kind==="cav"){if(b.morale<15)return;b.morale-=15;b.pending=kind;blog("🐎 騎兵突擊準備（士氣-15，傷害1.25倍）");drawBattle();return}
+ if(kind==="charm"){if(S.items.charm<=0)return;b.pending=kind;blog("💗 魅惑符準備：點選要魅惑的敵將（取消不消耗）。");drawBattle();return}
  if(["atk","duel","fire","confuse","taunt"].includes(kind)){b.pending=kind;drawBattle();return}
  if(kind.startsWith("adv")){const _adv=S.party.find(u=>u.name===S.advisor);if(!_adv||_adv.hp<=0){blog("🧭 軍師兵力歸零，無法獻計。");drawBattle();return}if(b.advisorUsedTurn===b.turn||b.morale<10)return;b.advisorUsedTurn=b.turn;b.morale-=10;b.pending=kind;blog(`🧭 軍師${S.advisor}獻計（士氣-10）`);drawBattle();return}
  if(kind==="defend"){b.defending[uidOf(a)]=true;blog(`🛡️ ${a.name}防禦姿態，傷害減半。`);b.animating=true;drawBattle();setFrame("L",partyUnits().indexOf(a),6);setTimeout(()=>{b.animating=false;afterAlly()},520);return}
@@ -1138,6 +1146,8 @@ function battleAct(kind){const b=battle;if(!b||b.done||b.settling||b.animating||
  if(kind==="wine"){if(S.items.wine<=0)return;if(b.morale>=100){blog("🍶 士氣已滿，不消耗軍酒。");b.menu="item";drawBattle();return}S.items.wine--;b.morale=Math.min(100,b.morale+30);blog(`🍶 ${a.name}軍酒下肚，士氣+30（${b.morale}）。`);b.animating=true;drawBattle();setTimeout(()=>{b.animating=false;afterAlly()},520);return}
  if(kind==="bomb"){if(S.items.bomb<=0)return;S.items.bomb--;const foes=alive(b.foes),bd=Math.round(420+a.level*18);foes.forEach(f=>{f.hp-=bd});hurtWall(bd);blog(`💣 ${a.name}投擲焙烙玉，敵全體受創${b.phase==="攻城"&&b.wall>0?"，城防亦受損":""}！`);b.animating=true;drawBattle();foes.forEach(f=>{setFrame("R",b.foes.indexOf(f),7);floatTxt("R",b.foes.indexOf(f),"-"+Math.round(420+a.level*18))});setTimeout(()=>{b.animating=false;afterAlly()},700);return}
  if(kind==="scroll"){if(S.items.scroll<=0)return;S.items.scroll--;const foes=alive(b.foes),dmgMap={},sd=Math.round(300+a.level*14);foes.forEach(f=>{dmgMap[uidOf(f)]=sd;f.hp-=sd;b.status[uidOf(f)]=b.status[uidOf(f)]||{};b.status[uidOf(f)].confuse=1;b.status[uidOf(f)].weaken=2});hurtWall(sd);blog(`📜 ${a.name}施放計策符，敵全體弱化（傷害-20%）混亂${b.phase==="攻城"&&b.wall>0?"，城防亦受損":""}！`);playAreaFx(a,"scroll",dmgMap,afterAlly);return}
+ if(kind==="thunder"){if(S.items.thunder<=0)return;S.items.thunder--;const foes=alive(b.foes),dmgMap={},td=Math.round(380+a.level*20);foes.forEach(f=>{dmgMap[uidOf(f)]=td;f.hp-=td;b.status[uidOf(f)]=b.status[uidOf(f)]||{};b.status[uidOf(f)].paralyzed=1});hurtWall(td);blog(`⚡ ${a.name}施放雷擊符，天雷轟擊敵全體並麻痺1回合${b.phase==="攻城"&&b.wall>0?"，城防亦受損":""}！`);playAreaFx(a,"thunder",dmgMap,afterAlly);return}
+ if(kind==="rock"){if(S.items.rock<=0)return;S.items.rock--;const foes=alive(b.foes),dmgMap={},rd=Math.round(340+a.level*16);foes.forEach(f=>{dmgMap[uidOf(f)]=rd;f.hp-=rd;b.status[uidOf(f)]=b.status[uidOf(f)]||{};b.status[uidOf(f)].weaken=Math.max(b.status[uidOf(f)].weaken||0,2)});hurtWall(rd*2);blog(`🪨 ${a.name}施放落石符，巨石砸向敵全體並弱化（傷害-20%）${b.phase==="攻城"&&b.wall>0?"，城防重創":""}！`);playAreaFx(a,"rock",dmgMap,afterAlly);return}
  if(kind==="senpo"){if(b.morale<30)return;b.morale-=30;const foes=alive(b.foes),dmgMap={};
   const _foc=skillTier(a.name,"focus");let _maxD=0;foes.forEach(f=>{const d=Math.round(dmgCalc(a,f,"strat")*.85*(_foc===2?1.15:_foc===1?1.08:1));dmgMap[uidOf(f)]=d;f.hp-=d;_maxD=Math.max(_maxD,d)});hurtWall(_maxD);
   blog(`✨ ${a.name}戰法「${GENS[a.name].trait}」發動，敵全體受創（士氣-30）！`);
@@ -1155,6 +1165,8 @@ function endBattle(win){const b=battle;if(!b)return;const st=curStage();$("battl
   let drop="";const kind=b.encKind||(b.gate?"gate":"general");
   const stratRate=kind==="gate"?.35:kind==="patrol"?.25:kind==="bandit"?.18:.20;
   if(Math.random()<stratRate){S.items.scroll++;drop+="，獲得計策符×1📜"}
+  /* 計略符：只有野戰（盜匪/巡邏隊/敵將遭遇）隨機掉落，關隘/攻城/隱藏關不掉，商店不賣 */
+  if(b.field&&!b.gate&&Math.random()<(kind==="patrol"?.16:kind==="bandit"?.12:.20)){const _tk=["thunder","charm","rock"][Math.floor(Math.random()*3)];S.items[_tk]=(S.items[_tk]||0)+1;drop+=`，野戰限定掉落${{thunder:"⚡雷擊符",charm:"💗魅惑符",rock:"🪨落石符"}[_tk]}×1`}
   if(Math.random()<.32){const tr=Math.random();
    if(tr<.30){const g=(250+S.stage*40)*2;S.gold+=g;drop+=`，寶物「夜明珠」換得金+${g}`}
    else if(tr<.50){const fd=300+S.stage*30;S.food+=fd;drop+=`，繳獲糧車，糧+${fd}`}
